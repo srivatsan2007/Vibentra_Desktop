@@ -1651,6 +1651,22 @@ func TestDeveloperCardOpensPortfolio(t *testing.T) {
 	}
 }
 
+func TestDeveloperBirthdayCelebratesOnDecember10(t *testing.T) {
+	a := newTestApp(t)
+	a.now = func() time.Time { return time.Date(2026, time.November, 27, 12, 0, 0, 0, time.Local) }
+	a.checkDeveloperBirthday()
+	if a.birthdayDialogOpen {
+		t.Fatal("birthday dialog opened on non-birthday date")
+	}
+
+	b := newTestApp(t)
+	b.now = func() time.Time { return time.Date(2026, time.December, 10, 9, 0, 0, 0, time.Local) }
+	b.checkDeveloperBirthday()
+	if !b.birthdayDialogOpen {
+		t.Fatal("birthday dialog did not open on December 10")
+	}
+}
+
 type rejectingMusic struct{}
 
 func (rejectingMusic) RoundTrip(request *http.Request) (*http.Response, error) {

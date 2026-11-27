@@ -99,6 +99,46 @@ func (a *app) openDeveloperURL(name, link string) {
 	})
 }
 
+func isDeveloperBirthday(t time.Time) bool {
+	return t.Month() == time.December && t.Day() == 10
+}
+
+func (a *app) checkDeveloperBirthday() {
+	if a.birthdayChecked {
+		return
+	}
+	a.birthdayChecked = true
+	now := time.Now
+	if a.now != nil {
+		now = a.now
+	}
+	if isDeveloperBirthday(now()) {
+		a.birthdayDialogOpen = true
+	}
+}
+
+func (a *app) birthdayDialog(c *ui.Context) {
+	sc := m3.Of(c).Scheme
+	m3.Dialog(c, &a.birthdayDialogOpen, 420, func() {
+		ui.Row(c).Gap(12).AlignItems(ui.Center).Children(func() {
+			ui.Box(c).Size(36, 36).Radius(m3.Full).Background(sc.PrimaryContainer).Center().Children(func() {
+				ui.Icon(c, m3.IconAutoAwesome).FontSize(20).TextColor(sc.OnPrimaryContainer)
+			})
+			m3.EmphasizedText(c, m3.HeadlineSmall, "Happy Birthday, SRIVATSAN R!").TextColor(sc.OnSurface)
+		})
+		m3.Text(c, m3.BodyMedium, "Today is 10th December — wishing a very Happy Birthday to Vibentra's developer, SRIVATSAN R! Thank you for building Vibentra.").TextColor(sc.OnSurfaceVariant).LineHeight(1.45)
+		ui.Row(c).FillWidth().Justify(ui.End).Gap(8).Children(func() {
+			if m3.Button(c, m3.ButtonSpec{Label: "Visit Portfolio", Kind: m3.TextOnly, Key: "birthday-portfolio"}).Clicked() {
+				a.birthdayDialogOpen = false
+				a.openDeveloperURL("Developer Portfolio", "https://srivatsan-portfolio.vercel.app/")
+			}
+			if m3.Button(c, m3.ButtonSpec{Label: "Celebrate!", Kind: m3.Filled, Key: "birthday-celebrate"}).Clicked() {
+				a.birthdayDialogOpen = false
+			}
+		})
+	})
+}
+
 func (a *app) loadToolVersions() {
 	if a.toolsLoaded || a.toolsLookup.busy() {
 		return

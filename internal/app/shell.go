@@ -77,6 +77,10 @@ func (a *app) view(c *ui.Context) {
 	if a.desktop != nil && a.autoCheckUpdatesOn() && !a.updates.checkedOnce {
 		a.checkForUpdates(false)
 	}
+	if a.desktop != nil {
+		a.checkDeveloperBirthday()
+	}
+	a.birthdayDialog(c)
 	a.updateDialog(c)
 	a.crashDialog(c)
 	m3.Snackbars(c, 0)
