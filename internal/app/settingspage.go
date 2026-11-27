@@ -70,12 +70,12 @@ var settingsRows = []settingsRow{
 	{key: "privacy", search: "privacy telemetry analytics ping anonymous crash reports data sentry posthog", card: (*app).privacyCard},
 	{key: "history", search: "privacy history listening plays", card: (*app).historyCard},
 
-	{key: "h-about", heading: "About and support"},
+	{key: "h-about", heading: "About and developer"},
 	{key: "updates", search: "about updates version", card: (*app).updatesCard},
-	{key: "support", search: "support donate donation tip buy me a coffee upi gpay github sponsors patreon bitcoin ethereum solana crypto", card: (*app).supportCard},
 	{key: "tools", search: "support tools", card: (*app).toolsCard},
 	{key: "report", search: "support report problem bug", card: (*app).reportCard},
 	{key: "logs", search: "logs folder diagnostics", card: (*app).logsCard},
+	{key: "developer", search: "developer srivatsan birthday december portfolio github about vibentra videntra mobile desktop releases", card: (*app).developerCard},
 }
 
 func settingsRowsFor(query string) []settingsRow {
@@ -271,15 +271,15 @@ var settingsCategories = []settingsCategory{
 		},
 	},
 	{
-		title:    "About & Support",
-		subtitle: "Updates, bundled media tools, logs, bug reports, and project support.",
+		title:    "About & Developer",
+		subtitle: "Updates, bundled media tools, logs, bug reports, and developer info.",
 		icon:     m3.IconInfo,
 		render: func(a *app, c *ui.Context) {
 			a.updatesCard(c)
 			a.toolsCard(c)
 			a.reportCard(c)
 			a.logsCard(c)
-			a.supportCard(c)
+			a.developerCard(c)
 		},
 	},
 }

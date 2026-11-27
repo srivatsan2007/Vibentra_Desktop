@@ -49,49 +49,49 @@ func (a *app) updateSubtitle() string {
 	return "Checks version tags from GitHub releases."
 }
 
-type supportOption struct {
+type developerLink struct {
 	key, title, subtitle, target string
-	isLink                       bool
 }
 
-var supportOptions = []supportOption{
-	{key: "coffee", title: "Buy Me a Coffee", subtitle: "buymeacoffee.com/iad1tya", target: "https://buymeacoffee.com/iad1tya", isLink: true},
-	{key: "upi", title: "UPI / GPay", subtitle: "iad1tya@upi", target: "iad1tya@upi"},
-	{key: "github", title: "GitHub Sponsors", subtitle: "github.com/sponsors/iad1tya", target: "https://github.com/sponsors/iad1tya", isLink: true},
-	{key: "patreon", title: "Patreon", subtitle: "patreon.com/cw/iad1tya", target: "https://www.patreon.com/cw/iad1tya", isLink: true},
-	{key: "btc", title: "Bitcoin", subtitle: "bc1qcvyr7eekha8uytmffcvgzf4h7xy7shqzke35fy", target: "bc1qcvyr7eekha8uytmffcvgzf4h7xy7shqzke35fy"},
-	{key: "eth", title: "Ethereum", subtitle: "0x51bc91022E2dCef9974D5db2A0e22d57B360e700", target: "0x51bc91022E2dCef9974D5db2A0e22d57B360e700"},
-	{key: "sol", title: "Solana", subtitle: "9wjca3EQnEiqzqgy7N5iqS1JGXJiknMQv6zHgL96t94S", target: "9wjca3EQnEiqzqgy7N5iqS1JGXJiknMQv6zHgL96t94S"},
+var developerLinks = []developerLink{
+	{key: "portfolio", title: "Developer Portfolio", subtitle: "srivatsan-portfolio.vercel.app", target: "https://srivatsan-portfolio.vercel.app/"},
+	{key: "github", title: "Project GitHub", subtitle: "github.com/srivatsan2007/Vibentra_Desktop", target: "https://github.com/srivatsan2007/Vibentra_Desktop"},
 }
 
-func (a *app) supportCard(c *ui.Context) {
+var developerReleases = []developerLink{
+	{key: "mobile", title: "Vibentra mobile app", subtitle: "vibentra-rgaq.vercel.app", target: "https://vibentra-rgaq.vercel.app/"},
+	{key: "videntra", title: "Videntra YouTube video client", subtitle: "videntralandingpage.vercel.app", target: "https://videntralandingpage.vercel.app/"},
+	{key: "desktop", title: "Vibentra desktop app", subtitle: "github.com/srivatsan2007/Vibentra_Desktop/releases", target: "https://github.com/srivatsan2007/Vibentra_Desktop/releases"},
+}
+
+func (a *app) developerCard(c *ui.Context) {
 	sc := m3.Of(c).Scheme
-	a.settingsCard(c, "Support my work", m3.IconCoffee, func() {
-		m3.Text(c, m3.BodyMedium, "Every coffee, sponsorship, or share keeps the projects going.").TextColor(sc.OnSurfaceVariant)
-		ui.Column(c).Gap(2).Children(func() {
-			for i, opt := range supportOptions {
-				if i > 0 {
-					ui.Box(c).Height(1).FillWidth().Background(sc.OutlineVariant.Alpha(0.12))
-				}
-				ui.Row(c).Gap(16).AlignItems(ui.Center).Padding(8, 0).Children(func() {
-					settingLabel(c, opt.title, opt.subtitle).Grow(1).MinWidth(0)
-					if opt.isLink {
-						if m3.Button(c, m3.ButtonSpec{Label: "Visit", Kind: m3.Tonal, Size: m3.Small40, Key: "support-visit-" + opt.key}).Clicked() {
-							a.openSupportURL(opt.title, opt.target)
-						}
-					} else {
-						if m3.Button(c, m3.ButtonSpec{Label: "Copy", Kind: m3.Tonal, Size: m3.Small40, Key: "support-copy-" + opt.key}).Clicked() {
-							c.WriteClipboard(opt.target)
-							a.notice = "Copied " + opt.title + " address"
-						}
+	a.settingsCard(c, "Developer's section", m3.IconPerson, func() {
+		settingLabel(c, "SRIVATSAN R", "Developer · Birthday: 10th December")
+		settingLabel(c, "About the app", "Vibentra Desktop ("+currentAppVersion()+") — A lightweight native desktop music player for YouTube Music built in Go.")
+		renderDeveloperLinks := func(items []developerLink) {
+			ui.Column(c).Gap(2).Children(func() {
+				for i, item := range items {
+					if i > 0 {
+						ui.Box(c).Height(1).FillWidth().Background(sc.OutlineVariant.Alpha(0.12))
 					}
-				})
-			}
-		})
+					ui.Row(c).Gap(16).AlignItems(ui.Center).Padding(8, 0).Children(func() {
+						settingLabel(c, item.title, item.subtitle).Grow(1).MinWidth(0)
+						if m3.Button(c, m3.ButtonSpec{Label: "Visit", Kind: m3.Tonal, Size: m3.Small40, Key: "dev-visit-" + item.key}).Clicked() {
+							a.openDeveloperURL(item.title, item.target)
+						}
+					})
+				}
+			})
+		}
+		renderDeveloperLinks(developerLinks)
+		ui.Box(c).Height(1).FillWidth().Background(sc.OutlineVariant.Alpha(0.18))
+		m3.EmphasizedText(c, m3.TitleSmall, "Other releases by the developer").TextColor(sc.OnSurface)
+		renderDeveloperLinks(developerReleases)
 	})
 }
 
-func (a *app) openSupportURL(name, link string) {
+func (a *app) openDeveloperURL(name, link string) {
 	spawn(a, func() error { return a.openURL(link) }, func(err error) {
 		if err != nil {
 			a.notice = "Could not open " + name + ": " + err.Error()

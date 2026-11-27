@@ -1630,7 +1630,7 @@ func TestReportProblemOpensPrefilledIssue(t *testing.T) {
 	}
 }
 
-func TestSupportCardOpensKoFi(t *testing.T) {
+func TestDeveloperCardOpensPortfolio(t *testing.T) {
 	a := newTestApp(t)
 	var opened []string
 	a.openURL = func(link string) error { opened = append(opened, link); return nil }
@@ -1640,12 +1640,12 @@ func TestSupportCardOpensKoFi(t *testing.T) {
 	if err := tt.Click("Search settings"); err != nil {
 		t.Fatal(err)
 	}
-	tt.Type("coffee")
+	tt.Type("developer")
 	tt.Frame()
 	if err := tt.Click("Visit"); err != nil {
 		t.Fatal(err)
 	}
-	want := "https://buymeacoffee.com/iad1tya"
+	want := "https://srivatsan-portfolio.vercel.app/"
 	if len(opened) != 1 || opened[0] != want {
 		t.Fatalf("opened %v, want %q", opened, want)
 	}

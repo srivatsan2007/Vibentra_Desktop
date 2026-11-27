@@ -7,10 +7,10 @@
 </p>
 
 <p align="center">
-  <a href="https://desktop.vibentra.app/">Website</a> ·
-  <a href="https://github.com/EchoMusicApp/Desktop/releases/latest">Latest Release</a> ·
-  <a href="https://github.com/EchoMusicApp/Echo-Music">Vibentra Android</a> ·
-  <a href="https://support.iad1tya.cyou/">Support</a>
+  <a href="https://github.com/srivatsan2007/Vibentra_Desktop">GitHub</a> ·
+  <a href="https://github.com/srivatsan2007/Vibentra_Desktop/releases/latest">Latest Release</a> ·
+  <a href="https://vibentra-rgaq.vercel.app/">Vibentra Mobile</a> ·
+  <a href="https://srivatsan-portfolio.vercel.app/">Developer Portfolio</a>
 </p>
 
 ---
@@ -123,9 +123,14 @@ Prebuilt installers and packages are published directly on [GitHub Releases](htt
 
 ---
 
-## Support
+## Developer
 
-- **Support development**: [support.iad1tya.cyou](https://support.iad1tya.cyou/) · [Buy Me a Coffee](https://buymeacoffee.com/iad1tya) · [GitHub Sponsors](https://github.com/sponsors/iad1tya)
+- **Developer**: SRIVATSAN R (Birthday: 10th December)
+- **Portfolio**: [srivatsan-portfolio.vercel.app](https://srivatsan-portfolio.vercel.app/)
+- **Other Releases**:
+  - [Vibentra Mobile App](https://vibentra-rgaq.vercel.app/)
+  - [Videntra YouTube Video Client](https://videntralandingpage.vercel.app/)
+  - [Vibentra Desktop App](https://github.com/srivatsan2007/Vibentra_Desktop/releases)
 
 ---
 
