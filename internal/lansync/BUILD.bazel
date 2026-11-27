@@ -7,6 +7,8 @@ go_library(
         "multicast_bsd.go",
         "multicast_other.go",
         "server.go",
+        "sockopt_unix.go",
+        "sockopt_windows.go",
     ],
     importpath = "github.com/EchoMusicApp/Echo-Music/internal/lansync",
     visibility = ["//:__subpackages__"],

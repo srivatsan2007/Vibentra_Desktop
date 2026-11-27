@@ -34,7 +34,7 @@ func joinMulticastGroup(conn *net.UDPConn, ifi *net.Interface, maddr *net.UDPAdd
 	}
 	var setErr error
 	_ = raw.Control(func(fd uintptr) {
-		setErr = syscall.SetsockoptIPMreq(int(fd), syscall.IPPROTO_IP, syscall.IP_ADD_MEMBERSHIP, &mreq)
+		setErr = setsockoptIPMreq(fd, &mreq)
 	})
 	return setErr
 }
