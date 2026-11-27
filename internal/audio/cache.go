@@ -24,7 +24,7 @@ const tempPrefix = ".audio-"
 
 const DefaultLimit = 10
 
-func cacheDir(root string) string { return filepath.Join(root, "Echo Music Audio Cache") }
+func cacheDir(root string) string { return filepath.Join(root, "Vibentra Audio Cache") }
 
 func Open(root string, limit int) (*Cache, string, error) {
 	if strings.TrimSpace(root) == "" {

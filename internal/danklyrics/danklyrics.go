@@ -1,4 +1,4 @@
-// Package danklyrics adapts the dux-go lyrics engine to Echo Music's lyrics types.
+// Package danklyrics adapts the dux-go lyrics engine to Vibentra's lyrics types.
 package danklyrics
 
 import (
@@ -11,10 +11,10 @@ import (
 	"github.com/EchoMusicApp/Echo-Music/internal/lyrics"
 )
 
-const userAgent = "Echo Music (https://github.com/EchoMusicApp/Desktop)"
+const userAgent = "Vibentra (https://github.com/EchoMusicApp/Desktop)"
 
 // policy says which providers to try, in which tiers, and how long each
-// network attempt may take. YouTube Music is left out: Echo Music already asks it by
+// network attempt may take. YouTube Music is left out: Vibentra already asks it by
 // video ID, which is more precise than a title search. KuGou is the slow tier.
 type policy struct {
 	fast, slow               []dux.Provider

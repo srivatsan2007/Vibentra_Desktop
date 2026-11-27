@@ -19,7 +19,7 @@ const commandWaitDelay = 5 * time.Second
 
 const StaleAge = 2 * time.Hour
 
-const tempRootPrefix = "echomusic-tmp-"
+const tempRootPrefix = "vibentra-tmp-"
 
 func Tool(name string) (string, error) {
 	if bundled, ok := bundledPath(name); ok {

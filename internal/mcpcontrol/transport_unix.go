@@ -19,9 +19,9 @@ import (
 func endpoint() (string, error) {
 	base := os.Getenv("XDG_RUNTIME_DIR")
 	socket := func(base string) string {
-		return filepath.Join(base, "echomusic-mcp-"+strconv.Itoa(os.Getuid()), "control.sock")
+		return filepath.Join(base, "vibentra-mcp-"+strconv.Itoa(os.Getuid()), "control.sock")
 	}
-	if base == "" && os.Getenv("FLATPAK_ID") != "echo.music.iad1tya" {
+	if base == "" && os.Getenv("FLATPAK_ID") != "com.vibentra.app" {
 		base = "/tmp"
 		if runtime.GOOS == "darwin" {
 			if dir := os.TempDir(); filepath.IsAbs(dir) && len(socket(dir)) < 104 {
@@ -32,12 +32,12 @@ func endpoint() (string, error) {
 	if !filepath.IsAbs(base) {
 		return "", errors.New("use an absolute path for XDG_RUNTIME_DIR")
 	}
-	if os.Getenv("FLATPAK_ID") == "echo.music.iad1tya" {
-		base = filepath.Join(base, "app", "echo.music.iad1tya")
+	if os.Getenv("FLATPAK_ID") == "com.vibentra.app" {
+		base = filepath.Join(base, "app", "com.vibentra.app")
 	}
 	path := socket(base)
 	if len(path) >= 104 {
-		return "", errors.New("use a shorter XDG_RUNTIME_DIR; the Echo Music socket path is too long")
+		return "", errors.New("use a shorter XDG_RUNTIME_DIR; the Vibentra socket path is too long")
 	}
 	return path, nil
 }
@@ -80,16 +80,16 @@ func listen(ctx context.Context) (net.Listener, error) {
 
 func bind(ctx context.Context, path string, lock *os.File) (net.Listener, error) {
 	if err := unix.Flock(int(lock.Fd()), unix.LOCK_EX|unix.LOCK_NB); err != nil {
-		return nil, fmt.Errorf("could not lock the Echo Music socket: %w", err)
+		return nil, fmt.Errorf("could not lock the Vibentra socket: %w", err)
 	}
 	if info, err := os.Lstat(path); err == nil {
 		if info.Mode()&os.ModeSocket == 0 {
-			return nil, errors.New("the Echo Music socket path is occupied by another file")
+			return nil, errors.New("the Vibentra socket path is occupied by another file")
 		}
 		conn, err := (&net.Dialer{Timeout: 100 * time.Millisecond}).DialContext(ctx, "unix", path)
 		if err == nil {
 			_ = conn.Close()
-			return nil, errors.New("another Echo Music instance is already listening")
+			return nil, errors.New("another Vibentra instance is already listening")
 		}
 		if !errors.Is(err, unix.ECONNREFUSED) {
 			return nil, err
@@ -117,7 +117,7 @@ func verifySocketPath(path string, mode int) error {
 		return err
 	}
 	if info.Uid != uint32(os.Getuid()) || int(info.Mode)&(unix.S_IFMT|0o7777) != mode {
-		return fmt.Errorf("the Echo Music socket path must belong to your user and have mode %04o: %s", mode&0o7777, path)
+		return fmt.Errorf("the Vibentra socket path must belong to your user and have mode %04o: %s", mode&0o7777, path)
 	}
 	return nil
 }
@@ -160,7 +160,7 @@ func (l *lockedListener) Accept() (net.Conn, error) {
 func verifyPeer(conn net.Conn) error {
 	socket, ok := conn.(*net.UnixConn)
 	if !ok {
-		return errors.New("expected a Echo Music Unix socket")
+		return errors.New("expected a Vibentra Unix socket")
 	}
 	raw, err := socket.SyscallConn()
 	if err != nil {
@@ -177,7 +177,7 @@ func verifyPeer(conn net.Conn) error {
 		return peerErr
 	}
 	if uid != uint32(os.Getuid()) {
-		return errors.New("the Echo Music socket peer must be your user")
+		return errors.New("the Vibentra socket peer must be your user")
 	}
 	return nil
 }

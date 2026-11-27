@@ -87,12 +87,12 @@ func Run() {
 		a.displayScale = displayScale()
 		mygo.Screen.OnDisplaysChanged(func() { a.update(func() { a.displayScale = displayScale() }) })
 		a.desktop = &desktop{win: mygo.NewWindow(mygo.WindowOptions{
-			Title:         "Echo Music",
+			Title:         "Vibentra",
 			Width:         1180,
 			Height:        760,
 			MinWidth:      860,
 			MinHeight:     560,
-			StateKey:      "echomusic",
+			StateKey:      "vibentra",
 			TitleBarStyle: mygo.TitleBarHidden,
 			Content:       ui.View(a.frame),
 		})}
@@ -181,7 +181,7 @@ func logHeader(tools *applog.Lazy) func() string {
 		if version == "" {
 			version = "development build"
 		}
-		return fmt.Sprintf("Echo Music %s on %s/%s, %s\n%s",
+		return fmt.Sprintf("Vibentra %s on %s/%s, %s\n%s",
 			version, runtime.GOOS, runtime.GOARCH, runtime.Version(), tools.Get())
 	}
 }
@@ -226,7 +226,7 @@ func (a *app) openArtworkCache() {
 	if err != nil {
 		return
 	}
-	dir := filepath.Join(root, "Echo Music Artwork Cache")
+	dir := filepath.Join(root, "Vibentra Artwork Cache")
 	a.run(func() {
 		store, err := diskcache.Open(dir, artworkCacheLimit)
 		if err != nil {

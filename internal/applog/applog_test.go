@@ -33,10 +33,10 @@ func TestRollsOverKeepingTheNewestFiles(t *testing.T) {
 	for _, e := range entries {
 		names = append(names, e.Name())
 	}
-	if want := "echomusic.log echomusic.log.1 echomusic.log.2"; strings.Join(names, " ") != want {
+	if want := "vibentra.log vibentra.log.1 vibentra.log.2"; strings.Join(names, " ") != want {
 		t.Fatalf("files = %v, want %s", names, want)
 	}
-	if got := read(t, filepath.Join(dir, "echomusic.log")); !strings.Contains(got, "line 7") {
+	if got := read(t, filepath.Join(dir, "vibentra.log")); !strings.Contains(got, "line 7") {
 		t.Errorf("newest line is not in the current file: %q", got)
 	}
 	for _, name := range names {
@@ -49,7 +49,7 @@ func TestRollsOverKeepingTheNewestFiles(t *testing.T) {
 			t.Errorf("%s is %d bytes, over the cap", name, info.Size())
 		}
 	}
-	if old := read(t, filepath.Join(dir, "echomusic.log.2")); strings.Contains(old, "line 0") {
+	if old := read(t, filepath.Join(dir, "vibentra.log.2")); strings.Contains(old, "line 0") {
 		t.Errorf("the oldest line should have been dropped: %q", old)
 	}
 }

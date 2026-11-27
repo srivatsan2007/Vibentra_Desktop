@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="./assets/banner.png" alt="Echo Music Desktop" />
+  <img src="./assets/banner.png" alt="Vibentra Desktop" />
 </p>
 
 <p align="center">
-  Official native desktop client for <a href="https://github.com/EchoMusicApp/Echo-Music"><strong>Echo Music</strong></a>, built in Go with hardware-accelerated rendering and zero Electron overhead.
+  Official native desktop client for <a href="https://github.com/EchoMusicApp/Echo-Music"><strong>Vibentra</strong></a>, built in Go with hardware-accelerated rendering and zero Electron overhead.
 </p>
 
 <p align="center">
-  <a href="https://desktop.echomusic.fun/">Website</a> ·
+  <a href="https://desktop.vibentra.app/">Website</a> ·
   <a href="https://github.com/EchoMusicApp/Desktop/releases/latest">Latest Release</a> ·
-  <a href="https://github.com/EchoMusicApp/Echo-Music">Echo Music Android</a> ·
+  <a href="https://github.com/EchoMusicApp/Echo-Music">Vibentra Android</a> ·
   <a href="https://support.iad1tya.cyou/">Support</a>
 </p>
 
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**Echo Music Desktop** brings the ad-free YouTube Music experience from [Echo Music](https://github.com/EchoMusicApp/Echo-Music) natively to **macOS**, **Windows**, and **Linux**. Written in Go using `mygo`, it launches quickly, uses minimal memory, and integrates deeply with desktop surfaces like the MacBook notch, menu bar / system tray, Discord Rich Presence, and a local MCP server.
+**Vibentra Desktop** brings the ad-free YouTube Music experience from [Vibentra](https://github.com/EchoMusicApp/Echo-Music) natively to **macOS**, **Windows**, and **Linux**. Written in Go using `mygo`, it launches quickly, uses minimal memory, and integrates deeply with desktop surfaces like the MacBook notch, menu bar / system tray, Discord Rich Presence, and a local MCP server.
 
 ### Screenshots
 
@@ -36,14 +36,14 @@
 - **10-Band Equalizer & Audio Controls**: Real-time 10-band EQ (`31 Hz – 16 kHz`) with presets, loudness normalization, configurable track crossfade, playback speed, and audio output switching.
 - **Material You & Dynamic Themes**: Monochrome, Tonal Spot, Vibrant, Expressive, and Gradient Aurora palettes with album artwork color extraction and Matugen support.
 - **Offline Cache, Downloads & Listening Stats**: Automatic song caching, offline track downloads, on-device listening history & stats, Discord Rich Presence, and local MCP AI control.
-- **Echo Connect (LAN Continuity & Sync)**: Pair with Echo Music Android via a 6-digit code to hand off playback at the exact millisecond, remote-control either device, auto-login your Google account, and sync local playlists, Spotify playlists, and podcast progress every 5 minutes.
-- **Release Update Notifications**: Checks `EchoMusicApp/Desktop` release tags and opens [`desktop.echomusic.fun/update`](https://desktop.echomusic.fun/update) when a newer version is available.
+- **Echo Connect (LAN Continuity & Sync)**: Pair with Vibentra Android via a 6-digit code to hand off playback at the exact millisecond, remote-control either device, auto-login your Google account, and sync local playlists, Spotify playlists, and podcast progress every 5 minutes.
+- **Release Update Notifications**: Checks `EchoMusicApp/Desktop` release tags and opens [`desktop.vibentra.app/update`](https://desktop.vibentra.app/update) when a newer version is available.
 
 ---
 
 ## Echo Connect (LAN Continuity & Sync)
 
-**Echo Connect** pairs **Echo Music Desktop** with **[Echo Music (Android)](https://github.com/EchoMusicApp/Echo-Music)** over your local Wi-Fi network using mDNS (`_echomusic._tcp.`) and a local HTTP/1.1 JSON API — no external servers required.
+**Echo Connect** pairs **Vibentra Desktop** with **[Vibentra (Android)](https://github.com/EchoMusicApp/Echo-Music)** over your local Wi-Fi network using mDNS (`_vibentra._tcp.`) and a local HTTP/1.1 JSON API — no external servers required.
 
 ### Highlights
 - **Bidirectional 6-Digit Pairing**: Pair from **Settings → Echo Connect** on either Desktop or Android using a 60-second auto-refreshing 6-digit verification code.
@@ -58,7 +58,7 @@
 
 ## Downloads
 
-Prebuilt installers and packages are published directly on [GitHub Releases](https://github.com/EchoMusicApp/Desktop/releases/latest) and on [desktop.echomusic.fun](https://desktop.echomusic.fun/):
+Prebuilt installers and packages are published directly on [GitHub Releases](https://github.com/EchoMusicApp/Desktop/releases/latest) and on [desktop.vibentra.app](https://desktop.vibentra.app/):
 
 | Platform | Architecture | Formats |
 | --- | --- | --- |
@@ -131,16 +131,16 @@ Prebuilt installers and packages are published directly on [GitHub Releases](htt
 
 ## Credits & Upstream
 
-**Echo Music Desktop** is forked from and built upon **[Meiro](https://github.com/elianiva/meiro)** by **[Dicha Zelianivan Arkana (`elianiva`)](https://github.com/elianiva)**. Special thanks to `@elianiva` for creating Meiro and the native Go + `mygo` desktop foundation that made this project possible.
+**Vibentra Desktop** is forked from and built upon **[Meiro](https://github.com/elianiva/meiro)** by **[Dicha Zelianivan Arkana (`elianiva`)](https://github.com/elianiva)**. Special thanks to `@elianiva` for creating Meiro and the native Go + `mygo` desktop foundation that made this project possible.
 
 - **Upstream Desktop Base**: [github.com/elianiva/meiro](https://github.com/elianiva/meiro)
-- **Echo Music Mobile App**: [github.com/EchoMusicApp/Echo-Music](https://github.com/EchoMusicApp/Echo-Music)
+- **Vibentra Mobile App**: [github.com/EchoMusicApp/Echo-Music](https://github.com/EchoMusicApp/Echo-Music)
 
 ---
 
 ## License & Legal
 
 - **License**: This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](./LICENSE). In accordance with GPL-3.0, upstream copyright and license notices are preserved, and any redistributed or modified versions must also be licensed under GPL-3.0.
-- **No Affiliation / Trademark Notice**: Echo Music Desktop is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by YouTube, YouTube Music, Google LLC, or Alphabet Inc.** "YouTube" and "YouTube Music" are trademarks of Google LLC; all album artwork, audio streams, and metadata belong to their respective copyright holders.
+- **No Affiliation / Trademark Notice**: Vibentra Desktop is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by YouTube, YouTube Music, Google LLC, or Alphabet Inc.** "YouTube" and "YouTube Music" are trademarks of Google LLC; all album artwork, audio streams, and metadata belong to their respective copyright holders.
 - **User Responsibility**: By using this software, you agree to comply with YouTube's Terms of Service and all applicable copyright laws in your jurisdiction.
 - **Third-Party Tools**: Optional bundled media utilities include `yt-dlp` (Unlicense), `FFmpeg` (LGPL/GPL), and `QuickJS` (MIT).

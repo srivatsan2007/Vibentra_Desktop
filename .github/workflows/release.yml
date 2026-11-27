@@ -200,12 +200,12 @@ jobs:
           case "${{ matrix.platform }}" in
             darwin-*)
               dmg="$(find "dist/${{ matrix.platform }}" -maxdepth 1 -name '*.dmg')"
-              cp "$dmg" "artifacts/Echo-Music-${VERSION}-macos-${arch}.dmg"
+              cp "$dmg" "artifacts/Vibentra-${VERSION}-macos-${arch}.dmg"
               ;;
             windows-*)
               installer="$(find "dist/${{ matrix.platform }}" -maxdepth 1 -name '*-setup-*.exe')"
-              cp "$installer" "artifacts/Echo-Music-${VERSION}-windows-${arch}-setup.exe"
-              python3 - "dist/${{ matrix.platform }}" "artifacts/Echo-Music-${VERSION}-windows-${arch}-portable.zip" <<'PY'
+              cp "$installer" "artifacts/Vibentra-${VERSION}-windows-${arch}-setup.exe"
+              python3 - "dist/${{ matrix.platform }}" "artifacts/Vibentra-${VERSION}-windows-${arch}-portable.zip" <<'PY'
           from pathlib import Path
           import sys
           from zipfile import ZIP_DEFLATED, ZipFile
@@ -224,7 +224,7 @@ jobs:
                       or ("-setup-" in relative.name and path.suffix == ".exe")
                   ):
                       continue
-                  archive.write(path, Path("Echo Music") / relative)
+                  archive.write(path, Path("Vibentra") / relative)
           PY
               ;;
             linux-*)
@@ -235,7 +235,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: echomusic-${{ matrix.platform }}
+          name: vibentra-${{ matrix.platform }}
           path: artifacts/*
           if-no-files-found: error
 
@@ -251,7 +251,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          pattern: echomusic-*
+          pattern: vibentra-*
           path: artifacts
           merge-multiple: true
 
@@ -265,9 +265,9 @@ jobs:
           VERSION: ${{ needs.gate.outputs.version }}
         run: |
           cat > release-notes.md <<'EOF'
-          ## Echo Music Desktop
+          ## Vibentra Desktop
 
-          Official native desktop client for **Echo Music**, built in Go with hardware-accelerated rendering and zero Electron overhead.
+          Official native desktop client for **Vibentra**, built in Go with hardware-accelerated rendering and zero Electron overhead.
 
           ### Highlights
           - **Native Go + Hardware UI**: Compiled native binary with GPU-accelerated rendering and fast cold starts across macOS, Windows, and Linux.
@@ -280,17 +280,17 @@ jobs:
 
           ### Downloads
           - **macOS** (`universal` — Apple Silicon & Intel): `.dmg`
-          - **Windows** (`amd64`): `-setup.exe` (NSIS installer) and `-portable.zip` (extract and run `Echo Music.exe`)
+          - **Windows** (`amd64`): `-setup.exe` (NSIS installer) and `-portable.zip` (extract and run `Vibentra.exe`)
           - **Linux** (`amd64`, `arm64`): `.deb`, `.rpm`, `.flatpak`, `.AppImage`, and `.tar.gz`
           - All builds bundle `ffmpeg`, `yt-dlp`, and `QuickJS`. Verify downloads with `SHA256SUMS.txt`.
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "Echo Music Desktop $VERSION" --notes-file release-notes.md
+            gh release edit "$TAG" --title "Vibentra Desktop $VERSION" --notes-file release-notes.md
             gh release upload "$TAG" artifacts/* --clobber
           else
             gh release create "$TAG" artifacts/* \
               --target "${{ needs.gate.outputs.sha }}" \
-              --title "Echo Music Desktop $VERSION" \
+              --title "Vibentra Desktop $VERSION" \
               --notes-file release-notes.md
           fi

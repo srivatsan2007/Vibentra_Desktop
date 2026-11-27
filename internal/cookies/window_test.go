@@ -785,7 +785,7 @@ func TestFindBrowserInAFlatpakAsksTheHost(t *testing.T) {
 	home := t.TempDir()
 	cache := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("FLATPAK_ID", "echo.music.iad1tya")
+	t.Setenv("FLATPAK_ID", "com.vibentra.app")
 	t.Setenv("XDG_CACHE_HOME", cache)
 	sandbox := t.TempDir()
 	host := t.TempDir()
@@ -818,7 +818,7 @@ func TestSignInWindowInAFlatpakWithoutHostAccessAsksForIt(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		t.Skip("Flatpak is Linux")
 	}
-	t.Setenv("FLATPAK_ID", "echo.music.iad1tya")
+	t.Setenv("FLATPAK_ID", "com.vibentra.app")
 	bin := t.TempDir()
 	t.Setenv("PATH", bin)
 	if err := os.WriteFile(filepath.Join(bin, "flatpak-spawn"), []byte("#!/bin/sh\necho 'Portal call failed: org.freedesktop.DBus.Error.ServiceUnknown' >&2\nexit 1\n"), 0o700); err != nil {

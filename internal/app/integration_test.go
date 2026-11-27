@@ -1756,7 +1756,7 @@ func TestSignInDialogScrollsInAShortWindow(t *testing.T) {
 	if !ok || panel.Y < 0 || panel.Y+panel.H > height {
 		t.Fatalf("the dialog is not inside the window: %+v", panel)
 	}
-	const note = "Echo Music saves the session in a file in its data folder that only your user can read. Sign out to remove Echo Music's saved copy."
+	const note = "Vibentra saves the session in a file in its data folder that only your user can read. Sign out to remove Vibentra's saved copy."
 	if r, ok := tt.Find(note); ok && r.H > 0 {
 		t.Fatal("the end of the dialog is already in view, so the window is not shorter than it")
 	}

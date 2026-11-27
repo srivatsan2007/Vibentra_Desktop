@@ -19,10 +19,10 @@ func (a *app) lastFMCard(c *ui.Context) {
 	a.settingsCard(c, "Last.fm", m3.IconMusicNote, func() {
 		switch {
 		case !s.client.Configured():
-			settingLabel(c, "Scrobbling", "This build of Echo Music has no Last.fm application key, so it cannot connect to Last.fm.")
+			settingLabel(c, "Scrobbling", "This build of Vibentra has no Last.fm application key, so it cannot connect to Last.fm.")
 		case s.connect.busy():
 			ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-				settingLabel(c, "Waiting for approval", "Approve Echo Music on the Last.fm page that opened in your browser. Echo Music connects as soon as you do, and never sees your Last.fm password.").Grow(1)
+				settingLabel(c, "Waiting for approval", "Approve Vibentra on the Last.fm page that opened in your browser. Vibentra connects as soon as you do, and never sees your Last.fm password.").Grow(1)
 				m3.LoadingIndicator(c, 40, false)
 				if m3.Button(c, m3.ButtonSpec{Label: "Cancel", Kind: m3.Outlined, Size: m3.Medium56, Key: "lastfm-cancel"}).Clicked() {
 					a.cancelLastFMConnect()
@@ -133,7 +133,7 @@ func (a *app) finishConnect(session lastfm.Session) {
 	}, func(err error) {
 		if err != nil {
 			log.Printf("last.fm: saving the session: %v", err)
-			s.connectErr = "Echo Music could not keep the Last.fm session safely, so it did not connect."
+			s.connectErr = "Vibentra could not keep the Last.fm session safely, so it did not connect."
 			return
 		}
 		connectedAnotherAccount := a.settings.LastFMUser != session.Name
@@ -173,7 +173,7 @@ func (a *app) disconnectLastFM() {
 	}, func(err error) {
 		if err != nil {
 			log.Printf("last.fm: removing the saved session: %v", err)
-			a.notice = "Disconnected, but Echo Music could not delete the saved Last.fm session"
+			a.notice = "Disconnected, but Vibentra could not delete the saved Last.fm session"
 		}
 	})
 }

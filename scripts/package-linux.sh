@@ -36,7 +36,7 @@ fi
 mkdir -p "$artifacts"
 deb=$(find "$dist" -maxdepth 1 -type f -name '*.deb' -print -quit)
 archive=$(find "$dist" -maxdepth 1 -type f -name '*.tar.gz' -print -quit)
-if [[ -z "$deb" || -z "$archive" || ! -f "$dist/echo-music.desktop" || ! -f "$dist/echo-music.png" ]]; then
+if [[ -z "$deb" || -z "$archive" || ! -f "$dist/vibentra.desktop" || ! -f "$dist/vibentra.png" ]]; then
   echo "MyGo Linux build is missing its .deb, archive, desktop entry, or icon: $dist" >&2
   exit 1
 fi
@@ -61,11 +61,11 @@ rpm_root="$tmp/rpm-root"
 mkdir -p "$rpm_root"
 dpkg-deb --extract "$artifacts/$(basename "$deb")" "$rpm_root"
 cat > "$tmp/nfpm.yaml" <<'EOF'
-name: echomusic
+name: vibentra
 arch: ${ARCH}
 platform: linux
 version: ${VERSION}
-maintainer: Echo Music contributors
+maintainer: Vibentra contributors
 description: YouTube Music desktop client
 license: GPL-3.0-only
 homepage: https://github.com/EchoMusicApp/Desktop
@@ -85,26 +85,26 @@ contents:
 EOF
 ARCH="$arch" VERSION="$version" RPM_ROOT="$rpm_root" \
   nfpm package --config "$tmp/nfpm.yaml" --packager rpm \
-    --target "$artifacts/Echo Music-$version-linux-$arch.rpm"
+    --target "$artifacts/Vibentra-$version-linux-$arch.rpm"
 
 # Keep the executable and its resources together under usr/bin so MyGo can
 # resolve bundled resources beside its executable inside the AppImage.
-appdir="$tmp/Echo Music.AppDir"
+appdir="$tmp/Vibentra.AppDir"
 mkdir -p "$appdir/usr/bin"
 tar -xzf "$archive" -C "$appdir/usr/bin"
-cp "$dist/echo-music.desktop" "$appdir/echo-music.desktop"
-cp "$dist/echo-music.png" "$appdir/echo-music.png"
-sed -i 's/^Exec=.*/Exec=AppRun/' "$appdir/echo-music.desktop"
+cp "$dist/vibentra.desktop" "$appdir/vibentra.desktop"
+cp "$dist/vibentra.png" "$appdir/vibentra.png"
+sed -i 's/^Exec=.*/Exec=AppRun/' "$appdir/vibentra.desktop"
 cat > "$appdir/AppRun" <<'EOF'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "$HERE/usr/bin/echo-music" "$@"
+exec "$HERE/usr/bin/vibentra" "$@"
 EOF
 chmod +x "$appdir/AppRun"
 
-APPIMAGETOOL_APP_NAME="Echo Music" VERSION="$version" ARCH="$appimage_arch" \
+APPIMAGETOOL_APP_NAME="Vibentra" VERSION="$version" ARCH="$appimage_arch" \
   "$APPIMAGETOOL" --appimage-extract-and-run --no-appstream \
-    "$appdir" "$artifacts/Echo Music-$version-linux-$arch.AppImage"
+    "$appdir" "$artifacts/Vibentra-$version-linux-$arch.AppImage"
 
 # The Flatpak runs in a sandbox with its own runtime, so it cannot find ffmpeg
 # or yt-dlp on the host. Only the full build, which bundles them, gets one.
@@ -115,7 +115,7 @@ if [[ "$variant" == full ]]; then
     echo "flatpak is required" >&2
     exit 2
   fi
-  app_id=echo.music.iad1tya
+  app_id=com.vibentra.app
   runtime_version=48
   build="$tmp/flatpak-build"
   repo="$tmp/flatpak-repo"
@@ -125,10 +125,10 @@ if [[ "$variant" == full ]]; then
     "$build/files/share/icons/hicolor/512x512/apps"
   tar -xzf "$archive" -C "$build/files/bin"
   # Flatpak rejects an icon larger than 512x512, and the app icon is 1024x1024.
-  convert "$dist/echo-music.png" -resize 512x512 \
+  convert "$dist/vibentra.png" -resize 512x512 \
     "$build/files/share/icons/hicolor/512x512/apps/$app_id.png"
-  sed -e 's/^Exec=.*/Exec=echo-music %U/' -e "s/^Icon=.*/Icon=$app_id/" \
-    "$dist/echo-music.desktop" > "$build/files/share/applications/$app_id.desktop"
+  sed -e 's/^Exec=.*/Exec=vibentra %U/' -e "s/^Icon=.*/Icon=$app_id/" \
+    "$dist/vibentra.desktop" > "$build/files/share/applications/$app_id.desktop"
   # Import reads the user's browser profiles, and the Secret Service key that
   # encrypts a Chromium browser's cookies. The sign-in window also starts the
   # browser on the host through flatpak-spawn, which needs
@@ -148,17 +148,17 @@ if [[ "$variant" == full ]]; then
     browser_access+=("--filesystem=~/.var/app/$dir")
   done
   browser_access+=('--filesystem=~/snap/chromium' '--filesystem=~/snap/firefox')
-  flatpak build-finish "$build" --command=echo-music \
+  flatpak build-finish "$build" --command=vibentra \
     --share=network --share=ipc \
     --socket=wayland --socket=fallback-x11 --socket=pulseaudio --device=dri \
     --talk-name=org.kde.StatusNotifierWatcher \
     --talk-name=org.freedesktop.Notifications \
-    --own-name='org.mpris.MediaPlayer2.echomusic.*' \
+    --own-name='org.mpris.MediaPlayer2.vibentra.*' \
     "${browser_access[@]}"
   flatpak build-export --arch="$appimage_arch" "$repo" "$build"
   flatpak build-bundle --arch="$appimage_arch" \
     --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
-    "$repo" "$artifacts/Echo Music-$version-linux-$arch.flatpak" "$app_id"
+    "$repo" "$artifacts/Vibentra-$version-linux-$arch.flatpak" "$app_id"
 fi
 
 if [[ "$variant" == minimal ]]; then

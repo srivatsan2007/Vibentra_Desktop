@@ -48,7 +48,7 @@ func (a *app) miniPlayer(c *ui.Context) {
 					if a.current.VideoID == "" {
 						ui.Column(c).Grow(1).MinWidth(0).Gap(2).Children(func() {
 							m3.EmphasizedText(c, m3.TitleMedium, "Nothing playing").TextColor(sc.OnSurface)
-							m3.Text(c, m3.BodySmall, "Pick something in Echo Music").TextColor(sc.OnSurfaceVariant)
+							m3.Text(c, m3.BodySmall, "Pick something in Vibentra").TextColor(sc.OnSurfaceVariant)
 						})
 					} else {
 						a.trackLine(c, m3.TitleSmall, m3.BodySmall, false).Grow(1)
@@ -68,7 +68,7 @@ func (a *app) miniPlayer(c *ui.Context) {
 			a.sidePanel(c, false, true)
 		})
 		ui.Row(c).Gap(8).Justify(ui.SpaceBetween).AlignItems(ui.Center).Children(func() {
-			if m3.Button(c, m3.ButtonSpec{Label: "Open Echo Music", Icon: m3.IconOpenInNew, Kind: m3.Tonal, Size: m3.Small40, Key: "mini-open"}).Clicked() {
+			if m3.Button(c, m3.ButtonSpec{Label: "Open Vibentra", Icon: m3.IconOpenInNew, Kind: m3.Tonal, Size: m3.Small40, Key: "mini-open"}).Clicked() {
 				a.desktop.closeMini()
 				a.desktop.bringToFront()
 			}

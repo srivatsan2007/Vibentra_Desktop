@@ -89,7 +89,7 @@ func (a *app) newPlaylistDialog(c *ui.Context) {
 		if song := d.song; song.VideoID != "" {
 			m3.Text(c, m3.BodyMedium, "It will hold “"+song.Title+"”.").TextColor(sc.OnSurfaceVariant).SingleLine()
 		}
-		m3.Text(c, m3.BodyMedium, "Echo Music makes it private to your account.").TextColor(sc.OnSurfaceVariant)
+		m3.Text(c, m3.BodyMedium, "Vibentra makes it private to your account.").TextColor(sc.OnSurfaceVariant)
 		box := ui.Column(c.Key("playlist-name")).Padding(12, 16).Radius(m3.Large).Background(sc.SurfaceContainerHighest)
 		if box.FocusWithin() {
 			box.Border(2, sc.Primary)

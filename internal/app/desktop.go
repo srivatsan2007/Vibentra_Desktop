@@ -232,7 +232,7 @@ func (d *desktop) setTray(on bool, mark settings.TrayMark, state trayState, mini
 
 func linuxTrayMenu(openEchoMusic func()) *mygo.Menu {
 	return mygo.NewMenu([]*mygo.MenuItem{
-		{Label: "Open Echo Music", Click: func(*mygo.MenuItem, *mygo.Window) { openEchoMusic() }},
+		{Label: "Open Vibentra", Click: func(*mygo.MenuItem, *mygo.Window) { openEchoMusic() }},
 		mygo.Separator(),
 		{Role: mygo.RoleQuit},
 	})
@@ -289,15 +289,15 @@ func (d *desktop) onClose(e *mygo.CloseEvent) {
 	if choice := d.closeChoice(); choice != nil {
 		toTray = *choice
 	} else {
-		message, keep := "Keep Echo Music running in the tray, or quit it?", "Minimize to tray"
+		message, keep := "Keep Vibentra running in the tray, or quit it?", "Minimize to tray"
 		if runtime.GOOS == "darwin" {
-			message, keep = "Keep Echo Music running in the background, or quit it? Reopen the window from the Dock, notch or menu bar.", "Keep running"
+			message, keep = "Keep Vibentra running in the background, or quit it? Reopen the window from the Dock, notch or menu bar.", "Keep running"
 		}
 		res, err := mygo.Dialog.Message(mygo.MessageOptions{
 			Parent:             d.win,
-			Title:              "Close Echo Music?",
+			Title:              "Close Vibentra?",
 			Message:            message,
-			Buttons:            []string{keep, "Close Echo Music"},
+			Buttons:            []string{keep, "Close Vibentra"},
 			DestructiveButtons: []int{1},
 			CancelButton:       0,
 			CheckboxLabel:      "Remember my choice",
@@ -367,9 +367,9 @@ func (d *desktop) close() {
 	}
 }
 
-const appScheme = "echomusic"
+const appScheme = "vibentra"
 
-const echoMusicTrayID = "echo-music-tray"
+const echoMusicTrayID = "vibentra-tray"
 
 func (a *app) setupDesktop() {
 	if runtime.GOOS == "darwin" {
@@ -426,7 +426,7 @@ func (a *app) trayEnabled() bool {
 
 func (a *app) windowTitle() string {
 	if a.current.VideoID == "" || !a.player.Playing() {
-		return "Echo Music"
+		return "Vibentra"
 	}
 	artist := shownArtist(a.current)
 	if artist == "" {
@@ -471,7 +471,7 @@ func (a *app) answerClose(toTray, remember bool) bool {
 func (a *app) trayTip() string {
 	switch {
 	case a.current.VideoID == "":
-		return "Echo Music"
+		return "Vibentra"
 	case a.current.Subtitle != "":
 		return a.current.Title + " — " + a.current.Subtitle
 	}

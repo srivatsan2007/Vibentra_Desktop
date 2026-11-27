@@ -108,7 +108,7 @@ func TestToolCatalogAndNegotiation(t *testing.T) {
 		}
 		if err := json.Unmarshal(result, &reply); err != nil || reply.ID != "init" ||
 			reply.Result.ProtocolVersion != test.expected || reply.Result.ServerInfo["version"] != "test-version" ||
-			reply.Result.ServerInfo["name"] != "echomusic" || reply.Result.Instructions == "" {
+			reply.Result.ServerInfo["name"] != "vibentra" || reply.Result.Instructions == "" {
 			t.Fatalf("initialize: %s", result)
 		}
 	}
@@ -279,7 +279,7 @@ func TestIPCErrors(t *testing.T) {
 		err  error
 		hint string
 	}{
-		{os.ErrNotExist, "start Echo Music"},
+		{os.ErrNotExist, "start Vibentra"},
 		{errors.New("bad socket location"), "bad socket location"},
 	} {
 		_, err := callIPC(t.Context(), func(context.Context) (net.Conn, error) { return nil, test.err }, "now_playing", nil)

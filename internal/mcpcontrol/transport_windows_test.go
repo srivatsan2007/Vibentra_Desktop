@@ -10,7 +10,7 @@ import (
 
 func TestPipeLifecycle(t *testing.T) {
 	path, sid, err := endpoint()
-	if err != nil || path != `\\.\pipe\echomusic-mcp-`+sid || sid == "" {
+	if err != nil || path != `\\.\pipe\vibentra-mcp-`+sid || sid == "" {
 		t.Fatalf("endpoint: %q %q %v", path, sid, err)
 	}
 	path += "-test-" + strconv.FormatInt(time.Now().UnixNano(), 10)

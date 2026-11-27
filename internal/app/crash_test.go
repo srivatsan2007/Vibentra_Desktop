@@ -25,7 +25,7 @@ func TestAPanicWhileDrawingShowsTheCrashDialog(t *testing.T) {
 		})
 	}, 1000, 900)
 	tt.Frame()
-	if !tt.HasText("Echo Music hit a problem") {
+	if !tt.HasText("Vibentra hit a problem") {
 		t.Fatalf("no crash dialog after a panic: %q", tt.Texts())
 	}
 	if !tt.HasText("Copy details") || !tt.HasText("Open logs") {
@@ -60,7 +60,7 @@ func TestAPanicWhileDrawingShowsTheCrashDialog(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if a.crash != nil || tt.HasText("Echo Music hit a problem") {
+	if a.crash != nil || tt.HasText("Vibentra hit a problem") {
 		t.Errorf("the dialog is still there: %q", tt.Texts())
 	}
 	if a.path() != routeByID(routeHome).path("") {
@@ -76,7 +76,7 @@ func TestAPanicInBackgroundWorkShowsTheCrashDialog(t *testing.T) {
 		panic("worker failed")
 	}()
 	tt.Frame()
-	if !tt.HasText("Echo Music hit a problem") || !tt.HasText("worker failed") {
+	if !tt.HasText("Vibentra hit a problem") || !tt.HasText("worker failed") {
 		t.Fatalf("no crash dialog for a background panic: %q", tt.Texts())
 	}
 	if a.crash.inView {

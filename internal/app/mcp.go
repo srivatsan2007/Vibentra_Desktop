@@ -181,8 +181,8 @@ type mcpSearchRequest struct {
 var (
 	mcpCollection  = regexp.MustCompile(`^(MPR|VL|PL|UC)[A-Za-z0-9_-]{1,197}$`)
 	mcpID          = regexp.MustCompile(`^[A-Za-z0-9_-]{11}$`)
-	errMCPDisabled = errors.New("enable Settings > Desktop > AI control to use Echo Music tools")
-	errMCPClosing  = errors.New("open Echo Music before retrying; the app is closing")
+	errMCPDisabled = errors.New("enable Settings > Desktop > AI control to use Vibentra tools")
+	errMCPClosing  = errors.New("open Vibentra before retrying; the app is closing")
 )
 
 func (a *app) mcpStopping() bool {
@@ -366,7 +366,7 @@ func (a *app) prepareMCPSearch(query, kind string) mcpReply {
 func (a *app) runMCPSearch(ctx context.Context, search *mcpSearchRequest) (any, error) {
 	result, searchErr := search.client.Search(ctx, search.query, youtube.SearchOptions{Params: search.params})
 	if searchErr != nil {
-		searchErr = errors.New("search failed; check that YouTube Music works in Echo Music before trying again")
+		searchErr = errors.New("search failed; check that YouTube Music works in Vibentra before trying again")
 	}
 	rows := make([]mcpTrack, 0, 10)
 	items := make([]youtube.MusicItem, 0, 10)
@@ -513,7 +513,7 @@ func (a *app) mcpPlayCollection(active func() bool, id string, shuffle bool) mcp
 		}
 	}
 	if a.opening.busy() {
-		return mcpReply{err: errors.New("wait for Echo Music to finish opening the current collection")}
+		return mcpReply{err: errors.New("wait for Vibentra to finish opening the current collection")}
 	}
 	if wait := a.mcpCollections.AllowAfter(time.Now(), 10, 3*time.Second, 1); wait > 0 {
 		return mcpReply{err: mcpWaitError("collection playback", wait)}
@@ -531,7 +531,7 @@ func (a *app) mcpTargetTrack(id string) (youtube.MusicItem, error) {
 		if a.current.IsTrack() {
 			return a.current, nil
 		}
-		return youtube.MusicItem{}, errors.New("choose a track in Echo Music or provide a video ID")
+		return youtube.MusicItem{}, errors.New("choose a track in Vibentra or provide a video ID")
 	}
 	if !mcpID.MatchString(id) {
 		return youtube.MusicItem{}, errors.New("use a video ID from search or queue_list")
@@ -558,7 +558,7 @@ func (a *app) mcpLike(decode func(any) error) mcpReply {
 		return mcpReply{err: err}
 	}
 	if !a.signedIn() {
-		return mcpReply{err: errors.New("sign in to Echo Music to rate tracks")}
+		return mcpReply{err: errors.New("sign in to Vibentra to rate tracks")}
 	}
 	item, err := a.mcpTargetTrack(args.VideoID)
 	if err != nil {
@@ -569,7 +569,7 @@ func (a *app) mcpLike(decode func(any) error) mcpReply {
 		return mcpReply{err: errors.New("use like, dislike or none for rating")}
 	}
 	if a.writing["like:"+item.VideoID] {
-		return mcpReply{err: errors.New("wait for Echo Music to finish rating this track")}
+		return mcpReply{err: errors.New("wait for Vibentra to finish rating this track")}
 	}
 	if wait := a.mcpRatings.AllowAfter(time.Now(), 10, 0, 1); wait > 0 {
 		return mcpReply{err: mcpWaitError("rating", wait)}
@@ -577,7 +577,7 @@ func (a *app) mcpLike(decode func(any) error) mcpReply {
 	done := make(chan error, 1)
 	a.rateTrack(item, rating, func(err error) {
 		if err != nil {
-			err = errors.New("could not rate the track; check your YouTube Music sign-in in Echo Music")
+			err = errors.New("could not rate the track; check your YouTube Music sign-in in Vibentra")
 		}
 		a.recordMCPAction("like", err)
 		done <- err
@@ -686,7 +686,7 @@ func (a *app) mutateMCPLocal(name string, decode func(any) error) error {
 			a.syncSystemMedia()
 		}
 	default:
-		return errors.New("unknown tool; list the Echo Music tools and use a listed name")
+		return errors.New("unknown tool; list the Vibentra tools and use a listed name")
 	}
 	if err := a.mcpCommandLimit(time.Now(), false); err != nil {
 		return err

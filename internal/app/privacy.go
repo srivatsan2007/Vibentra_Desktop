@@ -142,8 +142,8 @@ func (a *app) privacyDialog(c *ui.Context) {
 	open := a.privacy.ask
 	m3.Dialog(c, &open, 520, func() {
 		m3.EmphasizedText(c, m3.HeadlineSmall, "Send one anonymous ping?")
-		m3.Text(c, m3.BodyMedium, "One message, so I know how many people use Echo Music. Nothing is sent unless you choose.").TextColor(sc.OnSurfaceVariant)
-		m3.Text(c, m3.BodyMedium, "Send details adds your OS, architecture and the Echo Music version. Just ping sends only a random ID.").TextColor(sc.OnSurfaceVariant)
+		m3.Text(c, m3.BodyMedium, "One message, so I know how many people use Vibentra. Nothing is sent unless you choose.").TextColor(sc.OnSurfaceVariant)
+		m3.Text(c, m3.BodyMedium, "Send details adds your OS, architecture and the Vibentra version. Just ping sends only a random ID.").TextColor(sc.OnSurfaceVariant)
 		ui.Row(c).FillWidth().AlignItems(ui.Center).Justify(ui.SpaceBetween).Children(func() {
 			if m3.Button(c, m3.ButtonSpec{Label: "No thanks", Kind: m3.TextOnly, Key: "decline-usage-ping"}).Clicked() {
 				a.privacy.ask = false
@@ -175,11 +175,11 @@ func (a *app) privacyCard(c *ui.Context) {
 	a.settingsCard(c, "Privacy", m3.IconShield, func() {
 		if a.capture != nil {
 			ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-				body := "One message on first run, so I know how many people use Echo Music. It carries a random ID and nothing about you."
+				body := "One message on first run, so I know how many people use Vibentra. It carries a random ID and nothing about you."
 				if a.settings.UsagePingSent {
 					body = "Sent, ping only. It carried a random ID and nothing about you."
 					if a.settings.UsagePingDetails {
-						body = "Sent with the OS, architecture and Echo Music version. It carried nothing else."
+						body = "Sent with the OS, architecture and Vibentra version. It carried nothing else."
 					}
 				}
 				settingLabel(c, "Anonymous ping", body).Grow(1)
@@ -197,7 +197,7 @@ func (a *app) privacyCard(c *ui.Context) {
 			})
 			if a.usagePingOn() && !a.settings.UsagePingSent {
 				ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-					settingLabel(c, "System details", "Include the OS, architecture and Echo Music version with the ping, so I can see which builds people run.").Grow(1)
+					settingLabel(c, "System details", "Include the OS, architecture and Vibentra version with the ping, so I can see which builds people run.").Grow(1)
 					on := a.settings.UsagePingDetails
 					if m3.Switch(c, &on, "Include system details").Changed() {
 						a.settings.UsagePingDetails = on
@@ -208,7 +208,7 @@ func (a *app) privacyCard(c *ui.Context) {
 		}
 		if a.sendCrash != nil {
 			ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-				settingLabel(c, "Crash reports", "When Echo Music crashes, send the details to Sentry. Passwords, cookies and web addresses are removed first. Off unless you turn it on.").Grow(1)
+				settingLabel(c, "Crash reports", "When Vibentra crashes, send the details to Sentry. Passwords, cookies and web addresses are removed first. Off unless you turn it on.").Grow(1)
 				on := a.settings.CrashReports
 				if m3.Switch(c, &on, "Send crash reports").Changed() {
 					a.settings.CrashReports = on

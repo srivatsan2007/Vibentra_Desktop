@@ -234,7 +234,7 @@ func (a *app) lyricsSourceDialog(c *ui.Context) {
 		if source := strings.TrimPrefix(l.footer, "Source: "); source != "" {
 			m3.Text(c, m3.BodyLarge, source).TextColor(sc.OnSurface)
 		}
-		m3.Text(c, m3.BodyMedium, "Echo Music prefers word-synced lyrics from Better Lyrics, Unison, LyricsPlus, KuGou and LRCLIB, then falls back to YouTube Music.").
+		m3.Text(c, m3.BodyMedium, "Vibentra prefers word-synced lyrics from Better Lyrics, Unison, LyricsPlus, KuGou and LRCLIB, then falls back to YouTube Music.").
 			TextColor(sc.OnSurfaceVariant)
 		ui.Row(c).Gap(8).Justify(ui.End).Children(func() {
 			if m3.Button(c, m3.ButtonSpec{Label: "Close", Key: "close-lyrics-source"}).Clicked() {

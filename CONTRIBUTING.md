@@ -1,6 +1,6 @@
-# Contributing to Echo Music Desktop
+# Contributing to Vibentra Desktop
 
-Thank you for helping improve **Echo Music Desktop**, the native desktop client for [Echo Music](https://github.com/EchoMusicApp/Echo-Music).
+Thank you for helping improve **Vibentra Desktop**, the native desktop client for [Vibentra](https://github.com/EchoMusicApp/Echo-Music).
 
 ## Development Setup
 

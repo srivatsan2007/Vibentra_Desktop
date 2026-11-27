@@ -117,7 +117,7 @@ func (a *app) syncNotch() {
 	w := d.notch.win.Load()
 	if w == nil {
 		w = mygo.NewWindow(mygo.WindowOptions{
-			Title: "Echo Music Notch", X: bounds.X, Y: bounds.Y,
+			Title: "Vibentra Notch", X: bounds.X, Y: bounds.Y,
 			Width: bounds.Width, Height: bounds.Height,
 			Panel: true, Hidden: true, Frameless: true, Transparent: true,
 			CornerRadius:  notchRadius,
@@ -252,7 +252,7 @@ func (a *app) notchView(c *ui.Context) {
 				launch := ui.ButtonBase(c.Key("notch-open")).Absolute().
 					Left(12).Top((headerHeight-notchOpenTarget)/2).
 					Size(notchOpenTarget, notchOpenTarget).Center().Radius(8).
-					Label("Open Echo Music").Tooltip("Open Echo Music").Cursor(ui.CursorPointer).
+					Label("Open Vibentra").Tooltip("Open Vibentra").Cursor(ui.CursorPointer).
 					Disabled(!open || opacity < 1).Opacity(opacity)
 				color := white.Alpha(0.75)
 				launch.Background(m3.StateFill(ui.Transparent, color, launch.Hovered(), launch.Pressed(), launch.FocusVisible()))

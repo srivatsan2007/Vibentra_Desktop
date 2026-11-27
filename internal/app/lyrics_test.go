@@ -171,7 +171,7 @@ func TestTheSungLineSitsInTheMiddleOfTheLyrics(t *testing.T) {
 	if !ok {
 		t.Fatalf("the lyrics have no switch: %q", tt.Texts())
 	}
-	footer, ok := tt.Find("Open Echo Music")
+	footer, ok := tt.Find("Open Vibentra")
 	if !ok {
 		t.Fatalf("the mini player has no buttons: %q", tt.Texts())
 	}

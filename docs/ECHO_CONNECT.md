@@ -1,13 +1,13 @@
 # Echo Connect — LAN Continuity, Pairing & Sync Guide
 
-**Echo Connect** connects **Echo Music Desktop** and **Echo Music (Android)** directly over your local Wi-Fi network — with zero cloud servers, zero accounts required for sync infrastructure, and full cross-device continuity.
+**Echo Connect** connects **Vibentra Desktop** and **Vibentra (Android)** directly over your local Wi-Fi network — with zero cloud servers, zero accounts required for sync infrastructure, and full cross-device continuity.
 
 ---
 
 ## Requirements
 
-- **Echo Music Desktop** and **Echo Music (Android)** on the **same Wi-Fi network** (or connected over USB with ADB port forwarding `45870`/`45871` on client-isolated networks).
-- Local mDNS / Zeroconf discovery (`_echomusic._tcp.`).
+- **Vibentra Desktop** and **Vibentra (Android)** on the **same Wi-Fi network** (or connected over USB with ADB port forwarding `45870`/`45871` on client-isolated networks).
+- Local mDNS / Zeroconf discovery (`_vibentra._tcp.`).
 
 ---
 
@@ -23,7 +23,7 @@ Devices must be **paired** before playback handoff, remote control, or account/p
 
 ### From Android
 1. Open **Settings → Echo Connect** on your phone and tap your Desktop under **Available Devices**.
-2. Enter the **6-digit code** shown on your phone into the popup that appears on **Echo Music Desktop** and click **Pair**.
+2. Enter the **6-digit code** shown on your phone into the popup that appears on **Vibentra Desktop** and click **Pair**.
 
 Once bound, both devices save the pairing persistently and immediately perform an initial sync. Use **Unpair** in **Settings → Echo Connect** on either side to disconnect permanently.
 
@@ -54,7 +54,7 @@ Both **Settings → Echo Connect** views display **Sync Activity / Sync Details*
 
 ## 4. Architecture & Endpoints (Developer Reference)
 
-- **Discovery**: mDNS `_echomusic._tcp.` (`internal/lansync/mdns.go` on Desktop, `NsdManager` in `LanSyncManager.kt` on Android).
+- **Discovery**: mDNS `_vibentra._tcp.` (`internal/lansync/mdns.go` on Desktop, `NsdManager` in `LanSyncManager.kt` on Android).
 - **Local HTTP/1.1 JSON API** (`internal/lansync/server.go`):
   - `GET /v1/state` — current playback state, queue, position, and episodes.
   - `POST /v1/control` — remote `play`, `pause`, `toggle`, `next`, `previous`, `seek`, `volume`, `shuffle`, `repeat`, `play_index`.

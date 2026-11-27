@@ -109,7 +109,7 @@ func (a *app) statsPage(c *ui.Context) {
 					}
 				})
 				if summary.Plays == 0 && a.historyLoaded {
-					a.message(c, m3.IconTrending, "No plays yet", "Songs you listen to in Echo Music are counted here, for the last "+strconv.Itoa(a.statsRangeDays)+" days.", "", nil)
+					a.message(c, m3.IconTrending, "No plays yet", "Songs you listen to in Vibentra are counted here, for the last "+strconv.Itoa(a.statsRangeDays)+" days.", "", nil)
 					return
 				}
 				a.statsTotals(c, summary)

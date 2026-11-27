@@ -71,7 +71,7 @@ var (
 		{"queue_move", "Move an entry to its final queue index. Read the queue again before another move.", object(schema{"index": index, "to": index}, "index", "to"), state, annotations{}},
 		{"queue_clear", "Remove upcoming tracks and keep the current and played tracks. Requires confirm: true and an explicit request from the user.", object(schema{"confirm": schema{"type": "boolean", "const": true}}, "confirm"), state, annotations{Destructive: true, Idempotent: true}},
 		{"seek", "Seek to an absolute position in seconds in the current track. Start playback first.", object(schema{"seconds": numeric("number", 0, 86400)}, "seconds"), state, annotations{Idempotent: true}},
-		{"set_volume", "Set Echo Music's volume from 0 to 100 and save it for the next launch.", object(schema{"volume": numeric("number", 0, 100)}, "volume"), state, annotations{Idempotent: true}},
+		{"set_volume", "Set Vibentra's volume from 0 to 100 and save it for the next launch.", object(schema{"volume": numeric("number", 0, 100)}, "volume"), state, annotations{Idempotent: true}},
 		{"set_shuffle", "Enable or disable shuffle for the main queue. The recommendation section keeps its order.", object(schema{"enabled": boolean}, "enabled"), state, annotations{Idempotent: true}},
 		{"set_repeat", "Set repeat to 0 (off), 1 (queue) or 2 (current track).", object(schema{"mode": choices("integer", 0, 1, 2)}, "mode"), state, annotations{Idempotent: true}},
 		{"like", "Set a track rating to like, dislike or none. Check the track rating in now_playing or queue_list before writing. Defaults to the current track. Requires sign-in.", object(schema{"video_id": videoID, "rating": rating}, "rating"), object(schema{"video_id": videoID, "rating": rating}, "video_id", "rating"), annotations{Destructive: true, Idempotent: true, OpenWorld: true}},
@@ -101,7 +101,7 @@ func DecodeArgs(name string, raw json.RawMessage, into any) error {
 			return decodeArgs(tool.Input, raw, into)
 		}
 	}
-	return errors.New("unknown tool; list the Echo Music tools and use a listed name")
+	return errors.New("unknown tool; list the Vibentra tools and use a listed name")
 }
 
 func decodeArgs(input schema, raw json.RawMessage, into any) error {

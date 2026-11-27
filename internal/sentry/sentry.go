@@ -23,13 +23,13 @@ func New(dsn, release string) (*Client, error) {
 	tag := ""
 	environment := "development"
 	if release != "" {
-		tag, environment = "echomusic@"+release, "production"
+		tag, environment = "vibentra@"+release, "production"
 	}
 	sdk, err := sentrygo.NewClient(sentrygo.ClientOptions{
 		Dsn:              dsn,
 		Release:          tag,
 		Environment:      environment,
-		ServerName:       "echomusic",
+		ServerName:       "vibentra",
 		AttachStacktrace: false,
 		EnableTracing:    false,
 	})

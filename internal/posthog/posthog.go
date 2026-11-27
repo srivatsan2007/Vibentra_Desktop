@@ -49,7 +49,7 @@ func (c *Client) Capture(event string, properties map[string]any) error {
 		return err
 	}
 	props := map[string]any{
-		"$lib":                    "echomusic",
+		"$lib":                    "vibentra",
 		"$geoip_disable":          disableGeoIP,
 		"$process_person_profile": createPersonProfile,
 	}

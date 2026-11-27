@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	FileName = "echomusic.log"
+	FileName = "vibentra.log"
 	MaxSize  = 1 << 20
 	Keep     = 3
 )

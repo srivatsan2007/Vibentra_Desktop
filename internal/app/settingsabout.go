@@ -17,7 +17,7 @@ func (a *app) updatesCard(c *ui.Context) {
 		version := currentAppVersion()
 		ui.Column(c).Gap(12).Children(func() {
 			ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-				settingLabel(c, "Echo Music "+version, a.updateSubtitle()).Grow(1)
+				settingLabel(c, "Vibentra "+version, a.updateSubtitle()).Grow(1)
 				label := "Check for updates"
 				if a.updates.check.busy() {
 					label = "Checking…"
@@ -41,7 +41,7 @@ func (a *app) updatesCard(c *ui.Context) {
 
 func (a *app) updateSubtitle() string {
 	if a.updates.available != "" {
-		return "Echo Music " + a.updates.available + " is available."
+		return "Vibentra " + a.updates.available + " is available."
 	}
 	if !a.updates.lastChecked.IsZero() {
 		return "Last checked " + a.updates.lastChecked.Format("Jan 2, 15:04") + "."
@@ -128,7 +128,7 @@ func (a *app) reportCard(c *ui.Context) {
 	sc := m3.Of(c).Scheme
 	a.settingsCard(c, "Support", m3.IconError, func() {
 		ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-			settingLabel(c, "Something not working?", "Open a new issue on GitHub with the Echo Music, system, yt-dlp and ffmpeg versions filled in. Nothing about your account or listening is included.").Grow(1)
+			settingLabel(c, "Something not working?", "Open a new issue on GitHub with the Vibentra, system, yt-dlp and ffmpeg versions filled in. Nothing about your account or listening is included.").Grow(1)
 			spec := m3.ButtonSpec{Label: "Report a problem", Kind: m3.Tonal, Size: m3.Small40, Key: "report-problem"}
 			if a.report.busy() {
 				spec.Disabled = true
@@ -162,9 +162,9 @@ func (a *app) reportProblem() {
 func (a *app) logsCard(c *ui.Context) {
 	a.settingsCard(c, "Logs", m3.IconFolder, func() {
 		ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
-			body := "Echo Music keeps a log of what it does and what goes wrong, with no passwords or cookies in it."
+			body := "Vibentra keeps a log of what it does and what goes wrong, with no passwords or cookies in it."
 			if a.logsDir == "" {
-				body = "Echo Music could not open its log file, so nothing is being logged."
+				body = "Vibentra could not open its log file, so nothing is being logged."
 			}
 			settingLabel(c, "Log files", body).Grow(1)
 			if m3.Button(c, m3.ButtonSpec{Label: "Open logs folder", Kind: m3.Tonal, Size: m3.Small40, Disabled: a.logsDir == "", Key: "open-logs"}).Clicked() {

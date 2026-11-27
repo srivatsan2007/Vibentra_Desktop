@@ -1,4 +1,4 @@
-package mcpcontrol
+﻿package mcpcontrol
 
 import (
 	"bufio"
@@ -124,7 +124,7 @@ func (s *Server) serveClient(ctx context.Context, conn net.Conn, handler Handler
 		var request toolCall
 		var response ipcResponse
 		if err := json.Unmarshal(scan.Bytes(), &request); err != nil || request.Name == "" {
-			response.Error = "invalid Echo Music tool request"
+			response.Error = "invalid Vibentra tool request"
 		} else {
 			response = runTool(ctx, request, handler)
 		}
@@ -154,7 +154,7 @@ func runTool(ctx context.Context, request toolCall, handler Handler) ipcResponse
 	}
 	data, err := json.Marshal(result)
 	if err != nil {
-		return ipcResponse{Error: "could not encode the Echo Music tool result"}
+		return ipcResponse{Error: "could not encode the Vibentra tool result"}
 	}
 	return ipcResponse{Result: data}
 }
@@ -162,14 +162,14 @@ func runTool(ctx context.Context, request toolCall, handler Handler) ipcResponse
 func callIPC(ctx context.Context, connect func(context.Context) (net.Conn, error), name string, args json.RawMessage) (any, error) {
 	data, err := json.Marshal(toolCall{Name: name, Arguments: args})
 	if err != nil || len(data) > requestLimit {
-		return nil, errors.New("tool request exceeds Echo Music’s 64 KiB limit")
+		return nil, errors.New("tool request exceeds Vibentra\u2019s 64 KiB limit")
 	}
 	conn, err := connect(ctx)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) || errors.Is(err, syscall.ECONNREFUSED) {
-			return nil, errors.New("start Echo Music and enable Settings > Desktop > AI control")
+			return nil, errors.New("start Vibentra and enable Settings > Desktop > AI control")
 		}
-		return nil, fmt.Errorf("connect to Echo Music: %w", err)
+		return nil, fmt.Errorf("connect to Vibentra: %w", err)
 	}
 	defer conn.Close()
 	_ = conn.SetDeadline(time.Now().Add(callTimeout + time.Second))
@@ -184,7 +184,7 @@ func callIPC(ctx context.Context, connect func(context.Context) (net.Conn, error
 	}
 	var response ipcResponse
 	if err := json.Unmarshal(scan.Bytes(), &response); err != nil {
-		return nil, errors.New("invalid Echo Music reply")
+		return nil, errors.New("invalid Vibentra reply")
 	}
 	if response.Error != "" {
 		return nil, errors.New(response.Error)
@@ -194,9 +194,9 @@ func callIPC(ctx context.Context, connect func(context.Context) (net.Conn, error
 
 func ipcError(err error) error {
 	if errors.Is(err, os.ErrDeadlineExceeded) {
-		return errors.New("no reply from Echo Music in time; read the current state before retrying")
+		return errors.New("no reply from Vibentra in time; read the current state before retrying")
 	}
-	return errors.New("the Echo Music connection closed; check AI control and read the current state before retrying")
+	return errors.New("the Vibentra connection closed; check AI control and read the current state before retrying")
 }
 
 func Bridge(in io.Reader, out io.Writer, version string) error {

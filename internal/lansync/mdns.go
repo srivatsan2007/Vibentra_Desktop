@@ -14,7 +14,7 @@ import (
 
 const (
 	mdnsAddr        = "224.0.0.251:5353"
-	ServiceType     = "_echomusic._tcp.local."
+	ServiceType     = "_vibentra._tcp.local."
 	dnsClassIN      = 1
 	dnsTypeA        = 1
 	dnsTypePTR      = 12
@@ -220,7 +220,7 @@ func (m *mdnsService) instanceName() string {
 	if len(clean) > 12 {
 		clean = clean[:12]
 	}
-	return fmt.Sprintf("EchoMusic-%s.%s", clean, ServiceType)
+	return fmt.Sprintf("Vibentra-%s.%s", clean, ServiceType)
 }
 
 func (m *mdnsService) hostName() string {
@@ -228,7 +228,7 @@ func (m *mdnsService) hostName() string {
 	if len(clean) > 12 {
 		clean = clean[:12]
 	}
-	return fmt.Sprintf("echomusic-%s.local.", clean)
+	return fmt.Sprintf("vibentra-%s.local.", clean)
 }
 
 func (m *mdnsService) sendQuery(conn *net.UDPConn, maddr *net.UDPAddr) {

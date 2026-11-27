@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	busNamePrefix     = "org.mpris.MediaPlayer2.echomusic"
+	busNamePrefix     = "org.mpris.MediaPlayer2.vibentra"
 	objectPath        = dbus.ObjectPath("/org/mpris/MediaPlayer2")
 	rootInterface     = "org.mpris.MediaPlayer2"
 	playerInterface   = "org.mpris.MediaPlayer2.Player"
@@ -64,7 +64,7 @@ func New(controls Controls) (Session, error) {
 		return closeOnError(fmt.Errorf("request MPRIS bus name: %w", err))
 	}
 	if reply != dbus.RequestNameReplyPrimaryOwner {
-		return closeOnError(errors.New("another Echo Music instance already owns the MPRIS bus name"))
+		return closeOnError(errors.New("another Vibentra instance already owns the MPRIS bus name"))
 	}
 
 	s := &linuxSession{conn: conn, busName: name}
@@ -135,8 +135,8 @@ func propertyMap(controls Controls) prop.Map {
 			"CanQuit":             {Value: false, Emit: prop.EmitConst},
 			"CanRaise":            {Value: false, Emit: prop.EmitConst},
 			"HasTrackList":        {Value: false, Emit: prop.EmitConst},
-			"Identity":            {Value: "Echo Music", Emit: prop.EmitConst},
-			"DesktopEntry":        {Value: "echomusic", Emit: prop.EmitConst},
+			"Identity":            {Value: "Vibentra", Emit: prop.EmitConst},
+			"DesktopEntry":        {Value: "vibentra", Emit: prop.EmitConst},
 			"SupportedUriSchemes": {Value: []string{}, Emit: prop.EmitConst},
 			"SupportedMimeTypes":  {Value: []string{}, Emit: prop.EmitConst},
 		},
@@ -368,9 +368,9 @@ func mprisArtworkURL(url string) string {
 
 func trackPath(state State) dbus.ObjectPath {
 	if state.VideoID == "" {
-		return dbus.ObjectPath("/org/echomusic/track/none")
+		return dbus.ObjectPath("/org/vibentra/track/none")
 	}
-	return dbus.ObjectPath("/org/echomusic/track/" + hex.EncodeToString([]byte(state.VideoID)))
+	return dbus.ObjectPath("/org/vibentra/track/" + hex.EncodeToString([]byte(state.VideoID)))
 }
 
 func (s *linuxSession) Close() error {

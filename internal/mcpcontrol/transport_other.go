@@ -8,7 +8,7 @@ import (
 	"net"
 )
 
-var errUnsupported = errors.New("Echo Music AI control is unavailable on this platform")
+var errUnsupported = errors.New("Vibentra AI control is unavailable on this platform")
 
 func listen(context.Context) (net.Listener, error) { return nil, errUnsupported }
 func dial(context.Context) (net.Conn, error)       { return nil, errUnsupported }

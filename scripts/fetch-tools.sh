@@ -130,8 +130,8 @@ download() { # url path
 	fi
 }
 
-# prune_ytdlp drops what Echo Music never uses from the one-directory build, which
-# is more than half of it. Echo Music only resolves YouTube audio URLs and reads
+# prune_ytdlp drops what Vibentra never uses from the one-directory build, which
+# is more than half of it. Vibentra only resolves YouTube audio URLs and reads
 # browser cookies. curl_cffi (browser impersonation, 38 MB), Cryptodome and
 # brotli are optional: yt-dlp falls back to its pure-Python AES and to
 # no-brotli responses without them. cryptography stays, as the Linux keyring
@@ -178,7 +178,7 @@ if [[ "$minimal" == true ]]; then
 	# MyGo's Windows installer copies bin/ and licenses/ whole and fails on an
 	# empty one, which is what a minimal build has.
 	if [[ "$platform" == windows-* ]]; then
-		printf 'Echo Music finds ffmpeg, yt-dlp and a JavaScript runtime on PATH.\n' >"$out/bin/README.txt"
+		printf 'Vibentra finds ffmpeg, yt-dlp and a JavaScript runtime on PATH.\n' >"$out/bin/README.txt"
 		printf 'This minimal build bundles no third-party tools, so it ships no licenses for them.\n' >"$out/licenses/README.txt"
 	fi
 	echo "ready in ${out}"

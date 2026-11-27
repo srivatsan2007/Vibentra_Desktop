@@ -19,8 +19,8 @@ type mcpLaunch struct {
 
 func mcpLaunchFor(executable, platform, flatpakID, appImage string) mcpLaunch {
 	if platform == "linux" {
-		if flatpakID == "echo.music.iad1tya" {
-			return mcpLaunch{"flatpak", []string{"run", "--command=echomusic", flatpakID, "--mcp"}}
+		if flatpakID == "com.vibentra.app" {
+			return mcpLaunch{"flatpak", []string{"run", "--command=vibentra", flatpakID, "--mcp"}}
 		}
 		if filepath.IsAbs(appImage) {
 			executable = appImage
@@ -30,20 +30,20 @@ func mcpLaunchFor(executable, platform, flatpakID, appImage string) mcpLaunch {
 }
 
 func (launch mcpLaunch) config() string {
-	data, _ := json.MarshalIndent(map[string]any{"mcpServers": map[string]mcpLaunch{"echomusic": launch}}, "", "  ")
+	data, _ := json.MarshalIndent(map[string]any{"mcpServers": map[string]mcpLaunch{"vibentra": launch}}, "", "  ")
 	return string(data)
 }
 
 func (launch mcpLaunch) setupPrompt() string {
-	return fmt.Sprintf(`Connect my running Echo Music desktop app to this client as a local stdio MCP server named echomusic.
+	return fmt.Sprintf(`Connect my running Vibentra desktop app to this client as a local stdio MCP server named vibentra.
 
-Echo Music must be open with Settings > Desktop > AI control switched on. If I need to open Echo Music, turn it on, or approve the server in this client, ask me to do it.
+Vibentra must be open with Settings > Desktop > AI control switched on. If I need to open Vibentra, turn it on, or approve the server in this client, ask me to do it.
 
 Use this client's standard way to add a local stdio MCP server. In Claude Code, use user scope. Adapt the config below to this client's format. Preserve the command and argument array exactly.
 
 %s
 
-Add or update only the echomusic entry. If you cannot change the config, show me what to add and where to put it. List the tools to check the connection, then wait for me to ask before calling one. Clear upcoming tracks only if I explicitly ask, then pass confirm: true.`, launch.config())
+Add or update only the vibentra entry. If you cannot change the config, show me what to add and where to put it. List the tools to check the connection, then wait for me to ask before calling one. Clear upcoming tracks only if I explicitly ask, then pass confirm: true.`, launch.config())
 }
 
 func (a *app) mcpSetting(c *ui.Context) {
@@ -95,12 +95,12 @@ func (a *app) mcpStatus(c *ui.Context) {
 func (a *app) mcpSetup(c *ui.Context) {
 	executable, err := os.Executable()
 	if err != nil {
-		m3.Text(c, m3.BodySmall, "Could not find Echo Music's executable for setup.").TextColor(m3.Of(c).Scheme.Error)
+		m3.Text(c, m3.BodySmall, "Could not find Vibentra's executable for setup.").TextColor(m3.Of(c).Scheme.Error)
 		return
 	}
 	launch := mcpLaunchFor(executable, runtime.GOOS, os.Getenv("FLATPAK_ID"), os.Getenv("APPIMAGE"))
 	sc := m3.Of(c).Scheme
-	m3.Text(c, m3.BodySmall, "All requests stay local on your machine. Paste the setup prompt below into your AI assistant and keep Echo Music open while connected.").TextColor(sc.OnSurfaceVariant)
+	m3.Text(c, m3.BodySmall, "All requests stay local on your machine. Paste the setup prompt below into your AI assistant and keep Vibentra open while connected.").TextColor(sc.OnSurfaceVariant)
 	ui.Row(c).Gap(8).Children(func() {
 		if m3.Button(c, m3.ButtonSpec{Label: "Copy setup prompt", Icon: m3.IconCopy, Kind: m3.Tonal, Key: "mcp-prompt"}).Clicked() {
 			c.WriteClipboard(launch.setupPrompt())
@@ -112,7 +112,7 @@ func (a *app) mcpSetup(c *ui.Context) {
 	})
 	if a.mcpAdvanced {
 		config := launch.config()
-		m3.Text(c, m3.BodySmall, "Add echomusic as a local stdio server in your client's MCP settings.").TextColor(sc.OnSurfaceVariant)
+		m3.Text(c, m3.BodySmall, "Add vibentra as a local stdio server in your client's MCP settings.").TextColor(sc.OnSurfaceVariant)
 		if m3.Button(c, m3.ButtonSpec{Label: "Copy JSON config", Icon: m3.IconCopy, Kind: m3.Tonal, Key: "mcp-json"}).Clicked() {
 			c.WriteClipboard(config)
 			c.Toast("JSON config copied")

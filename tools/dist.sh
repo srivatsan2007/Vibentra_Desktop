@@ -141,7 +141,7 @@ fi
 
 dir="${out:-build}/$platform"
 case "$platform" in
-darwin-*) open "$dir/Echo Music.app" ;;
-windows-*) "$dir/Echo Music.exe" ;;
-*) "$dir/echomusic" ;;
+darwin-*) open "$dir/Vibentra.app" ;;
+windows-*) "$dir/Vibentra.exe" ;;
+*) "$dir/vibentra" ;;
 esac

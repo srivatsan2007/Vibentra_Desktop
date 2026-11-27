@@ -78,7 +78,7 @@ func crashDetails(where, message string, stack []byte) string {
 	if version == "" {
 		version = "development build"
 	}
-	return fmt.Sprintf("Echo Music %s on %s/%s, %s\nPanic while %s: %s\n\n%s",
+	return fmt.Sprintf("Vibentra %s on %s/%s, %s\nPanic while %s: %s\n\n%s",
 		version, runtime.GOOS, runtime.GOARCH, runtime.Version(), where, message, stack)
 }
 
@@ -94,11 +94,11 @@ func (a *app) crashDialog(c *ui.Context) {
 	}
 	sc := m3.Of(c).Scheme
 	m3.Dialog(c, &d.open, 520, func() {
-		m3.EmphasizedText(c, m3.HeadlineSmall, "Echo Music hit a problem")
+		m3.EmphasizedText(c, m3.HeadlineSmall, "Vibentra hit a problem")
 		m3.Text(c, m3.BodyMedium, "Something went wrong while "+d.where+". The details are in the log. Copying them helps when you report the problem.").
 			TextColor(sc.OnSurfaceVariant)
 		if d.reported {
-			m3.Text(c, m3.BodyMedium, "Crash reports are on, so Echo Music sent this report to Sentry.").TextColor(sc.OnSurfaceVariant)
+			m3.Text(c, m3.BodyMedium, "Crash reports are on, so Vibentra sent this report to Sentry.").TextColor(sc.OnSurfaceVariant)
 		}
 		ui.Column(c).Padding(12, 16).Radius(m3.Large).Background(sc.SurfaceContainerHighest).Children(func() {
 			m3.Text(c, m3.BodyMedium, d.message).TextColor(sc.OnSurface).MaxLines(4)

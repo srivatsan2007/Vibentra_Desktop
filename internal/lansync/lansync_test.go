@@ -51,8 +51,8 @@ func (f *fakeHandler) ApplySyncBundle(b SyncBundle) SyncBundle { return b }
 func TestMDNSPacketRoundtrip(t *testing.T) {
 	pkt := buildServiceResponse(
 		ServiceType,
-		"EchoMusic-abc123._echomusic._tcp.local.",
-		"echomusic-abc123.local.",
+		"Vibentra-abc123._vibentra._tcp.local.",
+		"vibentra-abc123.local.",
 		42420,
 		net.IPv4(192, 168, 1, 55),
 		map[string]string{

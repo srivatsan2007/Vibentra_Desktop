@@ -17,7 +17,7 @@ func TestDialDiscordFindsTheFlatpakSocket(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		t.Skip("Flatpak Discord runs on Linux")
 	}
-	root, err := os.MkdirTemp("", "echomusic-flatpak-")
+	root, err := os.MkdirTemp("", "vibentra-flatpak-")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func TestDialDiscordPrefersTheNativeSocket(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		t.Skip("Flatpak Discord runs on Linux")
 	}
-	root, err := os.MkdirTemp("", "echomusic-flatpak-")
+	root, err := os.MkdirTemp("", "vibentra-flatpak-")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -164,10 +164,10 @@ func (s *accountState) openSession(ctx context.Context, cookie string, from sess
 		}
 		if from.email != "" {
 			if details.Email == "" {
-				return nil, errors.New("YouTube returned no email address for the selected Google account; Echo Music could not verify your selection")
+				return nil, errors.New("YouTube returned no email address for the selected Google account; Vibentra could not verify your selection")
 			}
 			if !strings.EqualFold(details.Email, from.email) {
-				return nil, errors.New("YouTube returned a different Google account than the one you selected; Echo Music did not save the session")
+				return nil, errors.New("YouTube returned a different Google account than the one you selected; Vibentra did not save the session")
 			}
 		}
 		return &session{client: client, cookie: cookie, details: *details, channel: channel, accountIndex: from.accountIndex}, nil

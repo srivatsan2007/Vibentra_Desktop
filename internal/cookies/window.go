@@ -19,7 +19,7 @@ var ErrNoBrowser = errors.New("no Chrome, Edge, Brave, Helium, Vivaldi, Chromium
 
 var ErrNeedsHostAccess = errors.New("the Flatpak may not start programs outside its sandbox")
 
-const HostAccessCommand = "flatpak override --user --talk-name=org.freedesktop.Flatpak echo.music.iad1tya"
+const HostAccessCommand = "flatpak override --user --talk-name=org.freedesktop.Flatpak com.vibentra.app"
 
 var errFirefoxNeedsYtDlp = errors.New("signing in with Firefox or Zen needs yt-dlp")
 

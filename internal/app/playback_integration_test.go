@@ -174,7 +174,7 @@ func TestTrackNotificationsSkipTracksStartedWhileEchoMusicIsInFront(t *testing.T
 	n.front = true
 	a.trackEnded()
 	if a.current.VideoID != "b" || !slices.Equal(n.shown, []string{"a"}) {
-		t.Fatalf("with Echo Music in front, playing %q showed %v", a.current.VideoID, n.shown)
+		t.Fatalf("with Vibentra in front, playing %q showed %v", a.current.VideoID, n.shown)
 	}
 	if n.dismissed != 1 {
 		t.Fatalf("the earlier track's notification was dismissed %d times, want 1", n.dismissed)
@@ -199,7 +199,7 @@ func TestTrackNotificationLooksAtTheFrontWindowOnceItsCoverArrives(t *testing.T)
 		asked = append(asked, r.URL.String())
 		if r.URL.String() == "https://img.test/b=w96-h96" {
 			if n.front {
-				t.Error("Echo Music was in front before the second cover was asked for")
+				t.Error("Vibentra was in front before the second cover was asked for")
 			}
 			n.front = true
 		}
@@ -314,7 +314,7 @@ func TestAnUnplayableTrackShowsAReadableReason(t *testing.T) {
 		{"yt-dlp could not resolve the audio: Private video. Sign in if you've been granted access", "This track is private."},
 		{"yt-dlp could not resolve the audio: This video has been removed by the uploader", "This track is no longer available."},
 		{"yt-dlp could not resolve the audio: Unable to download webpage: Temporary failure in name resolution", "Could not reach YouTube. Check your connection."},
-		{"yt-dlp could not resolve the audio: [youtube] M2cckDmNLMI: Requested format is not available. Use --list-formats for a list of available formats", "YouTube did not offer audio for this track. Try again later, or update Echo Music."},
+		{"yt-dlp could not resolve the audio: [youtube] M2cckDmNLMI: Requested format is not available. Use --list-formats for a list of available formats", "YouTube did not offer audio for this track. Try again later, or update Vibentra."},
 		{"context deadline exceeded", "Could not reach YouTube. Check your connection."},
 		{"yt-dlp could not resolve the audio: something new", "This track could not be played: yt-dlp could not resolve the audio: something new"},
 	} {
@@ -1942,7 +1942,7 @@ func TestNarrowPlayerBarRevealsVerticalVolumeSliderOnHover(t *testing.T) {
 func TestTheWindowTitleNamesTheTrackPlaying(t *testing.T) {
 	a, _ := tonesApp(t, 3)
 	item := youtube.MusicItem{VideoID: "a", Title: "All Because of You", Artist: "Bill", Artists: "Bill Withers, Grover Washington"}
-	if got := a.windowTitle(); got != "Echo Music" {
+	if got := a.windowTitle(); got != "Vibentra" {
 		t.Errorf("before playing the title is %q", got)
 	}
 	a.play(item, []youtube.MusicItem{item})
@@ -1957,7 +1957,7 @@ func TestTheWindowTitleNamesTheTrackPlaying(t *testing.T) {
 		t.Errorf("a row that links no artist leaves the title %q, want %q", got, want)
 	}
 	a.togglePlay()
-	if got := a.windowTitle(); got != "Echo Music" {
+	if got := a.windowTitle(); got != "Vibentra" {
 		t.Errorf("once paused the title is %q", got)
 	}
 }

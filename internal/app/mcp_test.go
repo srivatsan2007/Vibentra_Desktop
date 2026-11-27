@@ -179,30 +179,30 @@ func TestMCPControlStateAndSearch(t *testing.T) {
 }
 
 func TestMCPSetupPreservesLaunchArguments(t *testing.T) {
-	const executable = `C:\Music Apps\Echo Music's + music\Echo Music.exe`
+	const executable = `C:\Music Apps\Vibentra's + music\Vibentra.exe`
 	launch := mcpLaunchFor(executable, "windows", "", "")
 	var config struct{ MCPServers map[string]mcpLaunch }
 	if err := json.Unmarshal([]byte(launch.config()), &config); err != nil ||
-		config.MCPServers["echomusic"].Command != executable || !slices.Equal(config.MCPServers["echomusic"].Args, []string{"--mcp"}) {
+		config.MCPServers["vibentra"].Command != executable || !slices.Equal(config.MCPServers["vibentra"].Args, []string{"--mcp"}) {
 		t.Fatalf("config: %s", launch.config())
 	}
 	prompt := launch.setupPrompt()
 	if !strings.Contains(prompt, launch.config()) {
 		t.Fatal("setup prompt is missing the launch instructions")
 	}
-	flatpak := mcpLaunchFor("/app/bin/echomusic", "linux", "echo.music.iad1tya", "")
-	if flatpak.Command != "flatpak" || !slices.Equal(flatpak.Args, []string{"run", "--command=echomusic", "echo.music.iad1tya", "--mcp"}) {
+	flatpak := mcpLaunchFor("/app/bin/vibentra", "linux", "com.vibentra.app", "")
+	if flatpak.Command != "flatpak" || !slices.Equal(flatpak.Args, []string{"run", "--command=vibentra", "com.vibentra.app", "--mcp"}) {
 		t.Fatalf("Flatpak launch: %+v", flatpak)
 	}
-	bundle := "/Applications/Echo Music.app/Contents/MacOS/Echo Music"
+	bundle := "/Applications/Vibentra.app/Contents/MacOS/Vibentra"
 	if launch := mcpLaunchFor(bundle, "darwin", "", ""); launch.Command != bundle {
 		t.Fatalf("macOS launch: %+v", launch)
 	}
 	appImage := t.TempDir()
-	if launch := mcpLaunchFor("/usr/bin/echomusic", "linux", "", appImage); launch.Command != appImage {
+	if launch := mcpLaunchFor("/usr/bin/vibentra", "linux", "", appImage); launch.Command != appImage {
 		t.Fatalf("AppImage: %+v", launch)
 	}
-	if launch := mcpLaunchFor("/usr/bin/echomusic", "linux", "", "relative.AppImage"); launch.Command != "/usr/bin/echomusic" {
+	if launch := mcpLaunchFor("/usr/bin/vibentra", "linux", "", "relative.AppImage"); launch.Command != "/usr/bin/vibentra" {
 		t.Fatalf("relative AppImage: %+v", launch)
 	}
 }
@@ -221,7 +221,7 @@ func TestMCPSettingsShowSetupAndListenerFailure(t *testing.T) {
 	if !strings.Contains(visible, "test socket conflict") || strings.Contains(visible, "Copy JSON config") {
 		t.Fatalf("unexpected MCP settings: %s", visible)
 	}
-	if err := tester.Click("Copy setup prompt"); err != nil || !strings.Contains(tester.Clipboard(), "Connect my running Echo Music") {
+	if err := tester.Click("Copy setup prompt"); err != nil || !strings.Contains(tester.Clipboard(), "Connect my running Vibentra") {
 		t.Fatal("setup prompt unavailable")
 	}
 	if err := tester.Click("Advanced"); err != nil {
@@ -308,7 +308,7 @@ func TestMCPCollectionPlayback(t *testing.T) {
 func TestMCPLikeAndRadio(t *testing.T) {
 	a, _ := playbackApp(t)
 	a.settings.MCPControl = true
-	if _, err := a.mcpCall(t.Context(), "like", json.RawMessage(`{"rating":"like"}`)); err == nil || !strings.Contains(err.Error(), "sign in to Echo Music") {
+	if _, err := a.mcpCall(t.Context(), "like", json.RawMessage(`{"rating":"like"}`)); err == nil || !strings.Contains(err.Error(), "sign in to Vibentra") {
 		t.Fatalf("signed-out rating: %v", err)
 	}
 	a.current = youtube.MusicItem{VideoID: "9cHbvRUALrc", Title: "Seed"}

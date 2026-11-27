@@ -761,7 +761,7 @@ func openOto() (device, error) {
 		SampleRate:      sampleRate,
 		ChannelCount:    channelCount,
 		Format:          oto.FormatSignedInt16LE,
-		ApplicationName: "Echo Music",
+		ApplicationName: "Vibentra",
 	})
 	if err != nil {
 		return nil, err

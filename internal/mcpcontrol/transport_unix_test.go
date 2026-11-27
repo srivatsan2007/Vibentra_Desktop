@@ -12,7 +12,7 @@ import (
 )
 
 func TestUnixSocketLifecycle(t *testing.T) {
-	data, err := os.MkdirTemp("/tmp", "echomusic-mcp-test-")
+	data, err := os.MkdirTemp("/tmp", "vibentra-mcp-test-")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,15 +74,15 @@ func TestUnixSocketPath(t *testing.T) {
 	t.Setenv("XDG_RUNTIME_DIR", "")
 	t.Setenv("TMPDIR", "/tmp")
 	t.Setenv("FLATPAK_ID", "")
-	if path, err := endpoint(); err != nil || !strings.HasPrefix(path, "/tmp/echomusic-mcp-") {
+	if path, err := endpoint(); err != nil || !strings.HasPrefix(path, "/tmp/vibentra-mcp-") {
 		t.Fatalf("fallback path %q: %v", path, err)
 	}
-	t.Setenv("FLATPAK_ID", "echo.music.iad1tya")
+	t.Setenv("FLATPAK_ID", "com.vibentra.app")
 	if _, err := endpoint(); err == nil {
 		t.Fatal("accepted Flatpak without XDG_RUNTIME_DIR")
 	}
 	t.Setenv("XDG_RUNTIME_DIR", "/run/user/1000")
-	if path, err := endpoint(); err != nil || !strings.HasPrefix(path, "/run/user/1000/app/echo.music.iad1tya/") {
+	if path, err := endpoint(); err != nil || !strings.HasPrefix(path, "/run/user/1000/app/com.vibentra.app/") {
 		t.Fatalf("Flatpak path %q: %v", path, err)
 	}
 	t.Setenv("XDG_RUNTIME_DIR", "/"+strings.Repeat("a", 104))

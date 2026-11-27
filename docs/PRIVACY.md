@@ -1,10 +1,10 @@
-# Privacy Policy — Echo Music Desktop
+# Privacy Policy — Vibentra Desktop
 
-Echo Music Desktop is designed to keep your listening data on your own device.
+Vibentra Desktop is designed to keep your listening data on your own device.
 
 ## Local Data
 
-All of the following are stored locally on your machine and are never uploaded to Echo Music servers:
+All of the following are stored locally on your machine and are never uploaded to Vibentra servers:
 
 - **Account cookies & session state** (used only to authenticate directly with YouTube Music)
 - **Settings, equalizer presets, and theme preferences**
@@ -13,10 +13,10 @@ All of the following are stored locally on your machine and are never uploaded t
 
 ## Optional Anonymous Install Ping
 
-On first launch, Echo Music Desktop asks whether you want to send **one** anonymous install ping. Nothing is sent unless you explicitly opt in.
+On first launch, Vibentra Desktop asks whether you want to send **one** anonymous install ping. Nothing is sent unless you explicitly opt in.
 
 - **Just ping**: Sends a single random identifier and no system information.
-- **Send details**: Includes your OS (`darwin`, `windows`, `linux`), CPU architecture (`arm64`, `amd64`), and Echo Music Desktop version.
+- **Send details**: Includes your OS (`darwin`, `windows`, `linux`), CPU architecture (`arm64`, `amd64`), and Vibentra Desktop version.
 - You can review or change this setting at any time under **Settings → Privacy**.
 
 ## Crash Reports

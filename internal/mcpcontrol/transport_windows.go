@@ -18,7 +18,7 @@ func endpoint() (path, sid string, err error) {
 	if err != nil {
 		return "", "", err
 	}
-	return `\\.\pipe\echomusic-mcp-` + account.Uid, account.Uid, nil
+	return `\\.\pipe\vibentra-mcp-` + account.Uid, account.Uid, nil
 }
 
 func listen(context.Context) (net.Listener, error) {
@@ -58,7 +58,7 @@ func dialPipe(ctx context.Context, path, sid string) (net.Conn, error) {
 func verifyPipeOwner(conn net.Conn, sid string) error {
 	handle, ok := conn.(interface{ Fd() uintptr })
 	if !ok {
-		return errors.New("could not verify the Echo Music pipe owner")
+		return errors.New("could not verify the Vibentra pipe owner")
 	}
 	descriptor, err := windows.GetSecurityInfo(windows.Handle(handle.Fd()), windows.SE_KERNEL_OBJECT, windows.OWNER_SECURITY_INFORMATION)
 	if err != nil {
@@ -69,7 +69,7 @@ func verifyPipeOwner(conn net.Conn, sid string) error {
 		return err
 	}
 	if owner == nil || owner.String() != sid {
-		return errors.New("the Echo Music pipe must belong to your user")
+		return errors.New("the Vibentra pipe must belong to your user")
 	}
 	return nil
 }

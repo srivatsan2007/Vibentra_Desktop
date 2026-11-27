@@ -688,7 +688,7 @@ func (a *app) lanSyncSetting(c *ui.Context) {
 	sc := m3.Of(c).Scheme
 	ui.Column(c.Key("lan-sync")).Gap(6).Children(func() {
 		on := a.lanSyncEnabled()
-		a.desktopSwitch(c, "Echo Connect (LAN Sync)", "Discover Echo Music on your Wi-Fi for instant playback handoff, remote control, and podcast progress sync.",
+		a.desktopSwitch(c, "Echo Connect (LAN Sync)", "Discover Vibentra on your Wi-Fi for instant playback handoff, remote control, and podcast progress sync.",
 			on, func(v bool) {
 				a.settings.LANSync = &v
 				a.syncLANSync()
@@ -703,7 +703,7 @@ func (a *app) lanSyncSetting(c *ui.Context) {
 				m3.Text(c, m3.BodySmall, a.lanStatus).TextColor(sc.Primary)
 			}
 			if len(a.lanPeers) == 0 {
-				m3.Text(c, m3.BodySmall, "No nearby Echo Music devices found on this Wi-Fi yet.").TextColor(sc.OnSurfaceVariant)
+				m3.Text(c, m3.BodySmall, "No nearby Vibentra devices found on this Wi-Fi yet.").TextColor(sc.OnSurfaceVariant)
 			} else {
 				ui.Column(c).Gap(8).Children(func() {
 					for _, peer := range a.lanPeers {

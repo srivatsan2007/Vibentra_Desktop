@@ -38,7 +38,7 @@ type File struct {
 	Name     string
 }
 
-var sealed = []byte("echomusic-sealed-v1\n")
+var sealed = []byte("vibentra-sealed-v1\n")
 
 func (f *File) Load(context.Context) (string, error) {
 	mu.Lock()
