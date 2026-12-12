@@ -11,11 +11,11 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/keymap"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/keymap"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
 )
 
 var swatches = []struct{ name, hex string }{
@@ -214,6 +214,7 @@ var settingsCategories = []settingsCategory{
 		icon:     m3.IconPerson,
 		render: func(a *app, c *ui.Context) {
 			a.accountCard(c)
+			a.lastFMApiCard(c)
 		},
 	},
 	{
@@ -275,6 +276,7 @@ var settingsCategories = []settingsCategory{
 		subtitle: "Updates, bundled media tools, logs, bug reports, and developer info.",
 		icon:     m3.IconInfo,
 		render: func(a *app, c *ui.Context) {
+			a.contributorsCard(c)
 			a.updatesCard(c)
 			a.toolsCard(c)
 			a.reportCard(c)

@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "history",
     srcs = ["history.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/history",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/history",
     visibility = ["//:__subpackages__"],
     deps = ["//internal/fsutil"],
 )

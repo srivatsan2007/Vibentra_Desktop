@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/fsutil"
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/fsutil"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
 )
 
 type keychainKey struct{ service, account string }

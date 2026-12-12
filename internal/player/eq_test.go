@@ -57,11 +57,33 @@ func TestEqualizerShapesTheChosenFrequency(t *testing.T) {
 	flatOutput := filteredPCM(t, base, flat)
 	boostedOutput := filteredPCM(t, base, boosted)
 	nearbyOutput := filteredPCM(t, nearby, boosted)
-	if got, want := rmsPCM(boostedOutput), rmsPCM(flatOutput); math.Abs(got-want) > want*0.12 {
-		t.Errorf("headroom-compensated 500 Hz RMS = %v, flat = %v", got, want)
+	if got, want := rmsPCM(boostedOutput), rmsPCM(flatOutput); got < want*1.4 {
+		t.Errorf("boosted 500 Hz RMS = %v, flat = %v, want a 0 dB preamp to keep the level", got, want)
 	}
 	if target, other := rmsPCM(boostedOutput), rmsPCM(nearbyOutput); target < other*1.8 {
 		t.Errorf("boosted 500 Hz RMS = %v, 2 kHz RMS = %v, want the selected band to stand out", target, other)
+	}
+}
+
+func TestEqualizerSoftLimitsLoudBoosts(t *testing.T) {
+	gains := make([]float64, EQBandCount)
+	for i := range gains {
+		gains[i] = 12
+	}
+	loud := sinePCM(500, 200*time.Millisecond)
+	for offset := 0; offset+1 < len(loud); offset += bytesPerSample {
+		sample := int16(uint16(loud[offset]) | uint16(loud[offset+1])<<8)
+		scaled := min(max(int(math.Round(float64(sample)*2.5)), math.MinInt16), math.MaxInt16)
+		loud[offset], loud[offset+1] = byte(scaled), byte(scaled>>8)
+	}
+	output := filteredPCM(t, loud, gains)
+	peak := 0.0
+	for offset := 0; offset+1 < len(output); offset += bytesPerSample {
+		sample := int16(uint16(output[offset]) | uint16(output[offset+1])<<8)
+		peak = max(peak, math.Abs(float64(sample)/32768))
+	}
+	if peak > eqCeiling+0.01 {
+		t.Errorf("peak = %v, want the soft limiter to hold it near %v", peak, eqCeiling)
 	}
 }
 

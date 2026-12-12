@@ -8,9 +8,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/keymap"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/keymap"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 type routeID uint8

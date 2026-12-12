@@ -3,14 +3,16 @@ package app
 import (
 	"context"
 	"log"
+	"runtime"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/keymap"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/keymap"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 const playerArt = 160
@@ -58,6 +60,8 @@ type nowPlayingState struct {
 	speedChoices         bool
 	devicesMenu          bool
 	barDevicesMenu       bool
+	searchQuery          string
+	searchField          ui.Handle
 }
 
 type relatedState struct {
@@ -196,6 +200,23 @@ func (a *app) nowPlayingView(c *ui.Context) {
 			ui.Column(c).Gap(2).Grow(1).Children(func() {
 				m3.EmphasizedText(c, m3.TitleMedium, "Now playing").TextColor(sc.OnSurface)
 			})
+			ui.Row(c).Shrink(0).Children(func() {
+				result, _, _ := m3.SearchBar(c, m3.SearchSpec{
+					Value:       &a.nowPlaying.searchQuery,
+					Placeholder: "Search",
+					Key:         "np-search",
+					Focus:       &a.nowPlaying.searchField,
+					Height:      36,
+					MaxWidth:    240,
+					Container:   sc.SurfaceContainerHigh,
+				})
+				if result.Submitted {
+					query := strings.TrimSpace(a.nowPlaying.searchQuery)
+					a.nowPlaying.searchQuery = ""
+					a.nowPlaying.closing = true
+					a.runSearchFrom(query)
+				}
+			})
 			if !wide {
 				if m3.IconButton(c, m3.IconButtonSpec{
 					Icon: m3.IconQueue, Label: "Up next", Toggle: true, Selected: a.nowPlaying.queueOnly, Kind: m3.TonalIcon, Key: "np-queue",
@@ -324,13 +345,39 @@ func (a *app) trackLineCentered(c *ui.Context, title, subtitle m3.Role, links bo
 	})
 }
 
+func localDeviceLabel() string {
+	switch runtime.GOOS {
+	case "darwin":
+		return "This Mac"
+	case "windows":
+		return "This PC"
+	}
+	return "This computer"
+}
+
+// deviceIcon picks the icon that matches the kind of output device by name.
+func deviceIcon(name string) *ui.SVG {
+	lower := strings.ToLower(name)
+	switch {
+	case strings.Contains(lower, "airpod"), strings.Contains(lower, "buds"), strings.Contains(lower, "headset"), strings.Contains(lower, "headphone"), strings.Contains(lower, "beats"):
+		return m3.IconHeadphones
+	case strings.Contains(lower, "bluetooth"), strings.Contains(lower, "bt "):
+		return m3.IconBluetooth
+	case strings.Contains(lower, "speaker"), strings.Contains(lower, "monitor"), strings.Contains(lower, "display"), strings.Contains(lower, "tv"):
+		return m3.IconSpeaker
+	case strings.Contains(lower, "phone"), strings.Contains(lower, "iphone"):
+		return m3.IconSmartphone
+	}
+	return m3.IconComputer
+}
+
 func (a *app) devicesButton(c *ui.Context, key string) {
 	sc := m3.Of(c).Scheme
 	devices, err := getAudioOutputDevices()
 	if err != nil {
 		devices = nil
 	}
-	currentDevice := "This Mac"
+	currentDevice := localDeviceLabel()
 	pillIcon := m3.IconComputer
 	if activePeer, isLive := a.activeLANPeer(); isLive {
 		currentDevice = activePeer.Name
@@ -341,6 +388,7 @@ func (a *app) devicesButton(c *ui.Context, key string) {
 		for _, dev := range devices {
 			if dev.IsDefault {
 				currentDevice = dev.Name
+				pillIcon = deviceIcon(dev.Name)
 				break
 			}
 		}
@@ -376,15 +424,15 @@ func (a *app) renderDeviceMenu(c *ui.Context, anchor ui.Element, open *bool, key
 	sc := m3.Of(c).Scheme
 	devices, _ := getAudioOutputDevices()
 	m3.Menu(c, anchor, open, 276, func() {
-		ui.Column(c.Key(key + "-list")).Padding(4, 0).Gap(2).Children(func() {
+		ui.Column(c.Key(key+"-list")).Padding(4, 0).Gap(2).Children(func() {
 			ui.Row(c).Padding(6, 14, 4, 14).Children(func() {
-				m3.Text(c, m3.LabelSmall, "THIS MAC").TextColor(sc.OnSurfaceVariant).FontFeatures("case")
+				m3.Text(c, m3.LabelSmall, strings.ToUpper(localDeviceLabel())).TextColor(sc.OnSurfaceVariant).FontFeatures("case")
 			})
 			if len(devices) == 0 {
 				isLocalActive := a.lanActivePeerID == ""
 				row := ui.ButtonBase(c.Key(key + "-local-mac"))
 				row.Height(40).PaddingX(12).Gap(10).AlignItems(ui.Center).Radius(m3.Medium).Cursor(ui.CursorPointer).
-					Label("This Mac").Role(ui.RoleMenuItem).
+					Label(localDeviceLabel()).Role(ui.RoleMenuItem).
 					Background(m3.StateFill(ui.Transparent, sc.OnSurface, row.Hovered(), row.Pressed(), row.FocusVisible()))
 				row.Children(func() {
 					col := sc.OnSurfaceVariant
@@ -394,7 +442,7 @@ func (a *app) renderDeviceMenu(c *ui.Context, anchor ui.Element, open *bool, key
 						textColor = sc.Primary
 					}
 					ui.Icon(c, m3.IconComputer).FontSize(16).TextColor(col).Shrink(0)
-					m3.LabelMedium.Style(ui.Text(c, "This Mac"), false).Grow(1).SingleLine().TextColor(textColor)
+					m3.LabelMedium.Style(ui.Text(c, localDeviceLabel()), false).Grow(1).SingleLine().TextColor(textColor)
 					if isLocalActive {
 						ui.Icon(c, m3.IconCheck).FontSize(16).TextColor(sc.Primary).Shrink(0)
 					}
@@ -422,7 +470,7 @@ func (a *app) renderDeviceMenu(c *ui.Context, anchor ui.Element, open *bool, key
 							devColor = sc.Primary
 							textColor = sc.Primary
 						}
-						ui.Icon(c, m3.IconComputer).FontSize(16).TextColor(devColor).Shrink(0)
+						ui.Icon(c, deviceIcon(d.Name)).FontSize(16).TextColor(devColor).Shrink(0)
 						m3.LabelMedium.Style(ui.Text(c, d.Name), false).Grow(1).SingleLine().TextColor(textColor)
 						if isSelected {
 							ui.Icon(c, m3.IconCheck).FontSize(16).TextColor(sc.Primary).Shrink(0)

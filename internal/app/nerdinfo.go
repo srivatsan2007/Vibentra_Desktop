@@ -10,9 +10,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/ytdlp"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/ytdlp"
 )
 
 type resolveTrace struct {

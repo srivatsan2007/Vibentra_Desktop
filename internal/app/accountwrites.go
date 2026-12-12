@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 func (a *app) writeBehind(key string, write func(ctx context.Context, client *youtube.Client) error, done func(err error)) {

@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "settings",
     srcs = ["settings.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/settings",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/settings",
     visibility = ["//:__subpackages__"],
     deps = [
         "//internal/audio",

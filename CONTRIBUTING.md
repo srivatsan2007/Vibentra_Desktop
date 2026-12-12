@@ -1,13 +1,13 @@
 # Contributing to Vibentra Desktop
 
-Thank you for helping improve **Vibentra Desktop**, the native desktop client for [Vibentra](https://github.com/EchoMusicApp/Echo-Music).
+Thank you for helping improve **Vibentra Desktop**, the native desktop client for [Vibentra](https://github.com/srivatsan2007/Vibentra_Desktop).
 
 ## Development Setup
 
 1. Install **Go 1.27+** (matching `go.mod`).
 2. Clone the repository:
    ```bash
-   git clone https://github.com/EchoMusicApp/Desktop.git
+   git clone https://github.com/srivatsan2007/Vibentra_Desktop.git
    cd Desktop
    ```
 3. Run the app in development mode or run the test suite:

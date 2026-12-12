@@ -18,9 +18,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/lastfm"
-	"github.com/EchoMusicApp/Echo-Music/internal/secretfile"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lastfm"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/secretfile"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 type fakeScrobbler struct {
@@ -469,8 +469,8 @@ func TestConnectingPausingAndDisconnectingInSettings(t *testing.T) {
 		t.Fatalf("Last.fm was called before the user asked: %v", f.calls)
 	}
 
-	if tt.HasText("Connect Last.fm") || tt.HasText("Last.fm") {
-		t.Fatalf("settings should not show Last.fm: %q", tt.Texts())
+	if tt.HasText("Connect Last.fm") {
+		t.Fatalf("settings should not offer to connect before the user asks: %q", tt.Texts())
 	}
 
 	a.connectLastFM()

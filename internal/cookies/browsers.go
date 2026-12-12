@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/ytdlp"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/ytdlp"
 )
 
 type Source struct {

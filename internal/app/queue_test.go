@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 func TestQueueKeepsItsPlaceThroughChanges(t *testing.T) {

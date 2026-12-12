@@ -4,7 +4,7 @@ go_library(
     name = "fonts",
     srcs = ["fonts.go"],
     embedsrcs = ["GoogleSans.ttf"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/fonts",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/fonts",
     visibility = ["//visibility:public"],
     deps = ["@com_github_egoist_mygo//ui"],
 )

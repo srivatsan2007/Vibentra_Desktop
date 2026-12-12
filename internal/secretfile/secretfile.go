@@ -15,7 +15,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/fsutil"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/fsutil"
 )
 
 var ErrNotSaved = errors.New("nothing saved")

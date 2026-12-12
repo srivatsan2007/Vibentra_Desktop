@@ -1,4 +1,4 @@
-module github.com/EchoMusicApp/Echo-Music
+module github.com/srivatsan2007/Vibentra_Desktop
 
 go 1.27.3
 

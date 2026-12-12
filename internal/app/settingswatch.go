@@ -15,8 +15,8 @@ import (
 
 	"github.com/fsnotify/fsnotify"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
 )
 
 const settingsDebounce = 100 * time.Millisecond

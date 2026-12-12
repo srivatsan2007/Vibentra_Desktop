@@ -7,7 +7,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 const autoplayQueueLimit = 100

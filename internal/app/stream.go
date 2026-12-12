@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/ytdlp"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/ytdlp"
 )
 
 func resolveAudio(client *youtube.Client, auth *audioAuth, traces *resolveTraces) audio.Resolver {

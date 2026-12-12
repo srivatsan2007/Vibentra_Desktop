@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/cookies"
-	"github.com/EchoMusicApp/Echo-Music/internal/secretfile"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/cookies"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/secretfile"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 type session struct {

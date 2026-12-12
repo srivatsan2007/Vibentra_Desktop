@@ -22,7 +22,7 @@ func TestParseFFmpeg(t *testing.T) {
 func TestURLFillsTheBugReportForm(t *testing.T) {
 	info := Info{App: "1.2.3", OS: "linux", Arch: "arm64", YtDlp: "2025.01.15", FFmpeg: ""}
 	raw := info.URL()
-	if !strings.HasPrefix(raw, "https://github.com/EchoMusicApp/Desktop/issues/new?") {
+	if !strings.HasPrefix(raw, "https://github.com/srivatsan2007/Vibentra_Desktop/issues/new?") {
 		t.Fatalf("unexpected link %s", raw)
 	}
 	u, err := url.Parse(raw)

@@ -8,10 +8,10 @@ import (
 
 	dux "github.com/duxlabs-dev/dux-go/lyrics"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/lyrics"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lyrics"
 )
 
-const userAgent = "Vibentra (https://github.com/EchoMusicApp/Desktop)"
+const userAgent = "Vibentra (https://github.com/srivatsan2007/Vibentra_Desktop)"
 
 // policy says which providers to try, in which tiers, and how long each
 // network attempt may take. YouTube Music is left out: Vibentra already asks it by

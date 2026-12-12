@@ -8,8 +8,8 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/sentry"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/sentry"
 )
 
 var (
@@ -43,7 +43,7 @@ func sentryDSN() string {
 	return os.Getenv("MEIRO_SENTRY_DSN")
 }
 
-const privacyURL = "https://github.com/EchoMusicApp/Desktop#privacy"
+const privacyURL = "https://github.com/srivatsan2007/Vibentra_Desktop#privacy"
 
 type privacyState struct {
 	ask     bool

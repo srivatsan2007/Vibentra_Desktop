@@ -128,7 +128,7 @@ alias(
 go_library(
     name = "echo_music_lib",
     srcs = ["main.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop",
     visibility = ["//visibility:private"],
     deps = [
         "//internal/app",

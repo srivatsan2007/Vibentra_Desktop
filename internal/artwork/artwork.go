@@ -23,7 +23,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	xdraw "golang.org/x/image/draw"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
 )
 
 const thumbBudget = 128 << 20

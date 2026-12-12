@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/sentry"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/sentry"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
 )
 
 type pingRecorder struct {

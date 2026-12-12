@@ -8,21 +8,29 @@ import (
 	"strings"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/credits"
-	"github.com/EchoMusicApp/Echo-Music/internal/lastfm"
-	"github.com/EchoMusicApp/Echo-Music/internal/secretfile"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/credits"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lastfm"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/secretfile"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 var lastFMAPIKey, lastFMSecret string
 
-func lastFMClient() *lastfm.Client {
+// lastFMClient builds a client from the settings credentials, then the
+// environment, then the key built into the release.
+func lastFMClient(settingsKey, settingsSecret string) *lastfm.Client {
 	key, secret := lastFMAPIKey, lastFMSecret
 	if key == "" {
 		key = os.Getenv("MEIRO_LASTFM_API_KEY")
 	}
 	if secret == "" {
 		secret = os.Getenv("MEIRO_LASTFM_SECRET")
+	}
+	if settingsKey != "" {
+		key = settingsKey
+	}
+	if settingsSecret != "" {
+		secret = settingsSecret
 	}
 	return &lastfm.Client{Key: key, Secret: secret}
 }
@@ -39,6 +47,9 @@ const (
 type scrobbler struct {
 	client  *lastfm.Client
 	store   secretfile.File
+	api     secretfile.File
+	apiLoad task
+	apiErr  string
 	outbox  *lastfm.Outbox
 	credits *credits.Cache
 	now     func() time.Time
@@ -56,7 +67,79 @@ type scrobbler struct {
 }
 
 func newScrobbler() scrobbler {
-	return scrobbler{client: lastFMClient(), outbox: &lastfm.Outbox{}, credits: &credits.Cache{}, now: time.Now, queued: map[string]struct{}{}}
+	return scrobbler{client: lastFMClient("", ""), outbox: &lastfm.Outbox{}, credits: &credits.Cache{}, now: time.Now, queued: map[string]struct{}{}}
+}
+
+// applyLastFMCreds swaps in the saved custom API credentials.
+func (a *app) applyLastFMCreds(secret string) {
+	a.scrobble.client = lastFMClient(a.settings.LastFMAPIKey, secret)
+}
+
+// loadLastFMCreds reads the encrypted Last.fm API secret at startup.
+func (a *app) loadLastFMCreds() {
+	s := &a.scrobble
+	if a.settings.LastFMAPIKey == "" || s.api.Path == "" || s.apiLoad.busy() {
+		return
+	}
+	store := s.api
+	startTask(a, &s.apiLoad, noTimeout, func(ctx context.Context) (string, error) {
+		return store.Load(ctx)
+	}, func(secret string, err error) {
+		switch {
+		case errors.Is(err, secretfile.ErrNotSaved):
+			s.apiErr = "The Last.fm API secret is missing. Enter it again in Settings."
+		case err != nil:
+			log.Printf("last.fm: reading the API secret: %v", err)
+			s.apiErr = "Vibentra could not read the Last.fm API secret."
+		default:
+			s.apiErr = ""
+			a.applyLastFMCreds(secret)
+		}
+	})
+}
+
+// saveLastFMCreds stores the key in settings and the secret encrypted.
+func (a *app) saveLastFMCreds(key, secret string) {
+	s := &a.scrobble
+	if s.api.Path == "" {
+		s.apiErr = "Vibentra cannot save the Last.fm API secret on this computer."
+		return
+	}
+	store := s.api
+	a.settings.LastFMAPIKey = key
+	a.saveSettings()
+	startTask(a, &s.apiLoad, noTimeout, func(ctx context.Context) (string, error) {
+		return secret, store.Save(ctx, secret)
+	}, func(saved string, err error) {
+		if err != nil {
+			log.Printf("last.fm: saving the API secret: %v", err)
+			s.apiErr = "Vibentra could not save the Last.fm API secret."
+			return
+		}
+		s.apiErr = ""
+		a.applyLastFMCreds(saved)
+		a.notice = "Saved the Last.fm API credentials"
+	})
+}
+
+// clearLastFMCreds removes the custom credentials and the encrypted secret.
+func (a *app) clearLastFMCreds() {
+	s := &a.scrobble
+	s.apiErr = ""
+	a.settings.LastFMAPIKey = ""
+	a.saveSettings()
+	a.applyLastFMCreds("")
+	if s.api.Path == "" {
+		return
+	}
+	store := s.api
+	spawn(a, func() error {
+		return store.Delete(context.Background())
+	}, func(err error) {
+		if err != nil {
+			log.Printf("last.fm: removing the API secret: %v", err)
+		}
+	})
 }
 
 func (a *app) scrobbling() bool {

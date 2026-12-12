@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "danklyrics",
     srcs = ["danklyrics.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/danklyrics",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/danklyrics",
     visibility = ["//:__subpackages__"],
     deps = [
         "//internal/lyrics",

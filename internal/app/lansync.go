@@ -9,10 +9,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/lansync"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/playstate"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lansync"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/playstate"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 func (a *app) lanSyncEnabled() bool {
@@ -715,7 +715,7 @@ func (a *app) lanSyncSetting(c *ui.Context) {
 						if p.Platform == "android" {
 							peerIcon = m3.IconSmartphone
 						}
-						card := ui.Column(c.Key("lan-peer-"+p.ID)).Gap(10).Padding(12).Radius(m3.Medium).Background(sc.SurfaceContainer)
+						card := ui.Column(c.Key("lan-peer-" + p.ID)).Gap(10).Padding(12).Radius(m3.Medium).Background(sc.SurfaceContainer)
 						if isLive || isPaired {
 							card.Border(1, sc.Primary.Alpha(0.5))
 						}

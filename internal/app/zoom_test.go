@@ -7,7 +7,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
 )
 
 type contentSize struct{ w, h float32 }
@@ -71,6 +71,10 @@ func TestSettingsZoomButtonsChangeTheInterface(t *testing.T) {
 	a := newTestApp(t)
 	a.router.Push("/settings")
 	tt, _ := sizedWindow(t, a, 1000, 4000)
+	tt.Frame()
+	if err := tt.Click("Appearance"); err != nil {
+		t.Fatal(err)
+	}
 	tt.Frame()
 	if !tt.HasText(strconv.Itoa(settings.DefaultZoom) + "%") {
 		t.Fatalf("no zoom control: %q", tt.Texts())

@@ -6,7 +6,7 @@ go_library(
         "applog.go",
         "lazy.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/applog",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/applog",
     visibility = ["//:__subpackages__"],
 )
 

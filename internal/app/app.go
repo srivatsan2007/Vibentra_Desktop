@@ -11,26 +11,26 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/artwork"
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/cookies"
-	"github.com/EchoMusicApp/Echo-Music/internal/discordrpc"
-	"github.com/EchoMusicApp/Echo-Music/internal/history"
-	"github.com/EchoMusicApp/Echo-Music/internal/lansync"
-	"github.com/EchoMusicApp/Echo-Music/internal/lru"
-	"github.com/EchoMusicApp/Echo-Music/internal/lyrics"
-	"github.com/EchoMusicApp/Echo-Music/internal/mcpcontrol"
-	"github.com/EchoMusicApp/Echo-Music/internal/posthog"
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
-	"github.com/EchoMusicApp/Echo-Music/internal/report"
-	"github.com/EchoMusicApp/Echo-Music/internal/sentry"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/ytdlp"
-	"github.com/EchoMusicApp/Echo-Music/internal/ga4"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
-	"github.com/EchoMusicApp/Echo-Music/internal/player"
-	"github.com/EchoMusicApp/Echo-Music/internal/systemmedia"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/artwork"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/cookies"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/discordrpc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/ga4"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/history"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lansync"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lru"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lyrics"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/mcpcontrol"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/posthog"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/report"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/sentry"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/systemmedia"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/ytdlp"
 )
 
 type app struct {
@@ -44,22 +44,22 @@ type app struct {
 	mcpLastAt                            time.Time
 	mcpLastFailed                        bool
 
-	lan              *lansync.Manager
-	lanPeers         []lansync.Peer
-	lanRemoteStates  map[string]lansync.PeerState
-	lanActivePeerID  string
-	lanSuppressUntil time.Time
-	lanError         string
-	lanStatus        string
-	pairDialog       *pairDialogState
-	hostPair         *hostPairState
+	lan                  *lansync.Manager
+	lanPeers             []lansync.Peer
+	lanRemoteStates      map[string]lansync.PeerState
+	lanActivePeerID      string
+	lanSuppressUntil     time.Time
+	lanError             string
+	lanStatus            string
+	pairDialog           *pairDialogState
+	hostPair             *hostPairState
 	settingsTab          int
 	settingsRailExpanded bool
 	settingsScrolls      [8]ui.ScrollState
-	syncedPlaylists  []lansync.PlaylistSyncDTO
-	lanSyncLogs      []string
-	lanLastSyncAt    time.Time
-	lanSyncBusy      bool
+	syncedPlaylists      []lansync.PlaylistSyncDTO
+	lanSyncLogs          []string
+	lanLastSyncAt        time.Time
+	lanSyncBusy          bool
 
 	desktop      *desktop
 	router       *ui.Router
@@ -69,18 +69,18 @@ type app struct {
 	thumbs       *artwork.Cache
 	displayScale float32
 
-	run           func(work func())
-	sleep         func(ctx context.Context, delay time.Duration) error
-	openURL       func(url string) error
-	now           func() time.Time
-	keepRunning   func(reason string) func()
+	run         func(work func())
+	sleep       func(ctx context.Context, delay time.Duration) error
+	openURL     func(url string) error
+	now         func() time.Time
+	keepRunning func(reason string) func()
 
 	birthdayChecked    bool
 	birthdayDialogOpen bool
-	capture       func(event string, properties map[string]any) error
-	sendCrash     func(crash sentry.Crash) error
-	bundled       func(name string) bool
-	notifications func() bool
+	capture            func(event string, properties map[string]any) error
+	sendCrash          func(crash sentry.Crash) error
+	bundled            func(name string) bool
+	notifications      func() bool
 
 	settings     settings.Settings
 	saver        settings.Writer
@@ -90,15 +90,18 @@ type app struct {
 	colorsSeen   []byte
 	playSave     playbackSave
 
-	account       accountState
-	scrobble      scrobbler
-	keyboard      keyboardState
-	openPath      func(path string) error
-	hasPremium    func(ctx context.Context, cookie string) (bool, error)
-	logsDir       string
-	notice        string
-	noticeHelp    bool
-	noticePremium bool
+	account          accountState
+	scrobble         scrobbler
+	lastFMKeyText    string
+	lastFMSecretText string
+	contributors     contributorsState
+	keyboard         keyboardState
+	openPath         func(path string) error
+	hasPremium       func(ctx context.Context, cookie string) (bool, error)
+	logsDir          string
+	notice           string
+	noticeHelp       bool
+	noticePremium    bool
 
 	theme themeState
 

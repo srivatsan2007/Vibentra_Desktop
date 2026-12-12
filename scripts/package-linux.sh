@@ -68,7 +68,7 @@ version: ${VERSION}
 maintainer: Vibentra contributors
 description: YouTube Music desktop client
 license: GPL-3.0-only
-homepage: https://github.com/EchoMusicApp/Desktop
+homepage: https://github.com/srivatsan2007/Vibentra_Desktop
 depends:
   - gtk3
   - webkit2gtk4.1

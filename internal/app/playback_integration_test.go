@@ -25,13 +25,13 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/artwork"
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/history"
-	"github.com/EchoMusicApp/Echo-Music/internal/offline"
-	"github.com/EchoMusicApp/Echo-Music/internal/playstate"
-	"github.com/EchoMusicApp/Echo-Music/internal/systemmedia"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/artwork"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/history"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/offline"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/playstate"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/systemmedia"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 type resolved struct {

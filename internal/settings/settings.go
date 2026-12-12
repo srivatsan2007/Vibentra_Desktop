@@ -16,9 +16,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/fsutil"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/fsutil"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
 )
 
 type Settings struct {
@@ -57,6 +57,7 @@ type Settings struct {
 	WavyProgress       bool              `json:"wavyProgress"` // off draws a flat progress bar
 	LastFMUser         string            `json:"lastfmUser,omitempty"`
 	LastFMPaused       bool              `json:"lastfmPaused,omitempty"`
+	LastFMAPIKey       string            `json:"lastfmApiKey,omitempty"`
 	Shortcuts          map[string]string `json:"shortcuts,omitempty"`
 	EQOn               bool              `json:"eqOn"`
 	EQBands            []float64         `json:"eqBands,omitempty"`

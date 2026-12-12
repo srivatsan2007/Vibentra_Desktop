@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/playstate"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/playstate"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 func TestRestoredQueueDropsUpcomingGeneratedVideos(t *testing.T) {

@@ -16,8 +16,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/mcpcontrol"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/mcpcontrol"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 func TestMCPQueueAddReusesSearchMetadata(t *testing.T) {

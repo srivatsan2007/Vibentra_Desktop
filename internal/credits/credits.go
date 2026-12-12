@@ -8,7 +8,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/fsutil"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/fsutil"
 )
 
 const MaxEntries = 5000

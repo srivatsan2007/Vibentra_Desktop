@@ -13,10 +13,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/fsutil"
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/fsutil"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 const indexName = "downloads.json"

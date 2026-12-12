@@ -11,7 +11,7 @@ go_library(
         "websocket.go",
         "window.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/cookies",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/cookies",
     visibility = ["//:__subpackages__"],
     deps = [
         "//internal/fsutil",

@@ -15,14 +15,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/artwork"
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/lyrics"
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
-	"github.com/EchoMusicApp/Echo-Music/internal/report"
-	"github.com/EchoMusicApp/Echo-Music/internal/secretfile"
-	"github.com/EchoMusicApp/Echo-Music/internal/player"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/artwork"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lyrics"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/report"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/secretfile"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 type artworkTransport func(*http.Request) (*http.Response, error)

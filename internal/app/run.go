@@ -16,18 +16,18 @@ import (
 	"github.com/egoist/mygo/plugins/updater/native"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/applog"
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/danklyrics"
-	"github.com/EchoMusicApp/Echo-Music/internal/diskcache"
-	"github.com/EchoMusicApp/Echo-Music/internal/mcpcontrol"
-	"github.com/EchoMusicApp/Echo-Music/internal/memprof"
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
-	"github.com/EchoMusicApp/Echo-Music/internal/report"
-	"github.com/EchoMusicApp/Echo-Music/internal/secretfile"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/player"
-	"github.com/EchoMusicApp/Echo-Music/internal/systemmedia"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/applog"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/danklyrics"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/diskcache"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/mcpcontrol"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/memprof"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/report"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/secretfile"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/systemmedia"
 )
 
 const (
@@ -110,6 +110,7 @@ func Run() {
 		a.syncSystemMedia()
 		a.restoreAccount()
 		a.loadScrobbleSession()
+		a.loadLastFMCreds()
 		a.loadHistory()
 		a.startPrivacy()
 		a.startTicker()
@@ -205,6 +206,7 @@ func (a *app) setup() {
 		a.historyPath = filepath.Join(directory, "history.json")
 		a.restorePlayback(filepath.Join(directory, "playback.json"))
 		a.openScrobbler(secretfile.File{Path: filepath.Join(directory, "lastfm-session.txt"), Keychain: mygo.Secrets, Name: credentialsKey}, filepath.Join(directory, "lastfm-pending.json"))
+		a.scrobble.api = secretfile.File{Path: filepath.Join(directory, "lastfm-api.txt"), Keychain: mygo.Secrets, Name: "lastfm-api"}
 		a.openCredits(filepath.Join(directory, "credits.json"))
 		a.openDownloads(filepath.Join(directory, "Downloads"))
 	} else {

@@ -12,7 +12,7 @@ go_library(
         "transport_unix.go",
         "transport_windows.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/mcpcontrol",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/mcpcontrol",
     visibility = ["//:__subpackages__"],
     deps = select({
         "@rules_go//go/platform:android": [

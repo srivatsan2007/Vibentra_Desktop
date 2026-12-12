@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/audio"
-	"github.com/EchoMusicApp/Echo-Music/internal/lansync"
-	"github.com/EchoMusicApp/Echo-Music/internal/lru"
-	"github.com/EchoMusicApp/Echo-Music/internal/playstate"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/audio"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lansync"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lru"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/playstate"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 type playback struct {

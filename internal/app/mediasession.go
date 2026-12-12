@@ -4,9 +4,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/discordrpc"
-	"github.com/EchoMusicApp/Echo-Music/internal/systemmedia"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/discordrpc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/systemmedia"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 const discordPresenceApplicationID = "1575061768483504221"

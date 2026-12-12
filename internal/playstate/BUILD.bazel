@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "playstate",
     srcs = ["playstate.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/playstate",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/playstate",
     visibility = ["//:__subpackages__"],
     deps = [
         "//internal/fsutil",

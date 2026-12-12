@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
 )
 
 func TestMain(m *testing.M) {

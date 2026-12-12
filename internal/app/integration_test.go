@@ -17,11 +17,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/artwork"
-	"github.com/EchoMusicApp/Echo-Music/internal/cookies"
-	"github.com/EchoMusicApp/Echo-Music/internal/history"
-	"github.com/EchoMusicApp/Echo-Music/internal/settings"
-	"github.com/EchoMusicApp/Echo-Music/internal/youtube"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/artwork"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/cookies"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/history"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/settings"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/youtube"
 )
 
 func TestAlbumCoverLoadsFromPlayerMetadata(t *testing.T) {
@@ -1348,6 +1348,10 @@ func TestSettingsPersistAcrossRestarts(t *testing.T) {
 	a.saver.Path = path
 	a.router.Push("/settings")
 	tt := ui.NewTester(a.view, 1000, 900)
+	tt.Frame()
+	if err := tt.Click("Appearance"); err != nil {
+		t.Fatal(err)
+	}
 	if err := tt.Click("Dark"); err != nil {
 		t.Fatal(err)
 	}
@@ -1613,7 +1617,7 @@ func TestReportProblemOpensPrefilledIssue(t *testing.T) {
 		t.Fatalf("opened %d links, want 1", len(opened))
 	}
 	u, err := url.Parse(opened[0])
-	if err != nil || u.Host != "github.com" || u.Path != "/EchoMusicApp/Desktop/issues/new" {
+	if err != nil || u.Host != "github.com" || u.Path != "/srivatsan2007/Vibentra_Desktop/issues/new" {
 		t.Fatalf("unexpected link %s (%v)", opened[0], err)
 	}
 	if strings.Contains(opened[0], "SAPISID") {
@@ -1641,6 +1645,8 @@ func TestDeveloperCardOpensPortfolio(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Type("developer")
+	tt.Frame()
+	tt.Scroll(500, 400, 0, 600)
 	tt.Frame()
 	if err := tt.Click("Visit"); err != nil {
 		t.Fatal(err)
@@ -1913,18 +1919,23 @@ func TestGoingBackRestoresWhereAPageWasScrolled(t *testing.T) {
 	a.router.Push("/settings")
 	tt := ui.NewTester(a.view, 1000, 500)
 	tt.Frame()
+	if err := tt.Click("Appearance"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	scroll := &a.settingsScrolls[a.settingsTab]
 	tt.Scroll(500, 300, 0, 1500)
 	tt.Frame()
-	if a.page.scroll.Y == 0 {
+	if scroll.Y == 0 {
 		t.Fatal("settings did not scroll")
 	}
-	scrolledY := a.page.scroll.Y
+	scrolledY := scroll.Y
 	a.navigate(routeStats)
 	tt.Frame()
 	a.router.Back()
 	tt.Frame()
-	if a.router.Path() != "/settings" || a.page.scroll.Y != scrolledY {
-		t.Fatalf("settings did not come back where it was left: scroll %.0f (want %.0f) at %q", a.page.scroll.Y, scrolledY, a.router.Path())
+	if a.router.Path() != "/settings" || scroll.Y != scrolledY {
+		t.Fatalf("settings did not come back where it was left: scroll %.0f (want %.0f) at %q", scroll.Y, scrolledY, a.router.Path())
 	}
 }
 

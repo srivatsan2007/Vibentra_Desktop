@@ -10,7 +10,7 @@ import (
 
 	sentrygo "github.com/getsentry/sentry-go"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/applog"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/applog"
 )
 
 const Timeout = 10 * time.Second
@@ -96,7 +96,7 @@ func parseFrames(stack string) []sentrygo.Frame {
 			Filename: file,
 			Function: functionName(function),
 			Lineno:   line,
-			InApp:    strings.Contains(function, "github.com/EchoMusicApp/Echo-Music") || strings.HasPrefix(function, "main."),
+			InApp:    strings.Contains(function, "github.com/srivatsan2007/Vibentra_Desktop") || strings.HasPrefix(function, "main."),
 		})
 		i++
 	}

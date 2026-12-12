@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/player"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/player"
 )
 
 var eqLabels = [player.EQBandCount]string{"31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"}

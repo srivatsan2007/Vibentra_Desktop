@@ -7,7 +7,7 @@ go_library(
         "listen.go",
         "outbox.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/lastfm",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/lastfm",
     visibility = ["//:__subpackages__"],
     deps = ["//internal/fsutil"],
 )

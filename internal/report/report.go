@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/proc"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/proc"
 )
 
-const issuesURL = "https://github.com/EchoMusicApp/Desktop/issues/new"
+const issuesURL = "https://github.com/srivatsan2007/Vibentra_Desktop/issues/new"
 
 const versionTimeout = 5 * time.Second
 

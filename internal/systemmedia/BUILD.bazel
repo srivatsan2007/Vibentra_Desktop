@@ -12,7 +12,7 @@ go_library(
         "session_other.go",
         "session_windows.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/systemmedia",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/systemmedia",
     visibility = ["//visibility:public"],
     deps = select({
         "@rules_go//go/platform:android": [

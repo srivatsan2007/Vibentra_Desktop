@@ -6,7 +6,7 @@ go_library(
         "keymap.go",
         "keys.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/keymap",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/keymap",
     visibility = ["//:__subpackages__"],
     deps = ["@com_github_egoist_mygo//ui"],
 )

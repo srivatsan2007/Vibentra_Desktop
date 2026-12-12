@@ -1,8 +1,8 @@
 package main
 
 import (
-	"github.com/EchoMusicApp/Echo-Music/internal/app"
-	_ "github.com/EchoMusicApp/Echo-Music/internal/fonts"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/app"
+	_ "github.com/srivatsan2007/Vibentra_Desktop/internal/fonts"
 )
 
 func main() {

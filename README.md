@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Official native desktop client for <a href="https://github.com/EchoMusicApp/Echo-Music"><strong>Vibentra</strong></a>, built in Go with hardware-accelerated rendering and zero Electron overhead.
+  Official native desktop client for <a href="https://github.com/srivatsan2007/Vibentra_Desktop"><strong>Vibentra</strong></a>, built in Go with hardware-accelerated rendering and zero Electron overhead.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**Vibentra Desktop** brings the ad-free YouTube Music experience from [Vibentra](https://github.com/EchoMusicApp/Echo-Music) natively to **macOS**, **Windows**, and **Linux**. Written in Go using `mygo`, it launches quickly, uses minimal memory, and integrates deeply with desktop surfaces like the MacBook notch, menu bar / system tray, Discord Rich Presence, and a local MCP server.
+**Vibentra Desktop** brings the ad-free YouTube Music experience from [Vibentra](https://github.com/srivatsan2007/Vibentra_Desktop) natively to **macOS**, **Windows**, and **Linux**. Written in Go using `mygo`, it launches quickly, uses minimal memory, and integrates deeply with desktop surfaces like the MacBook notch, menu bar / system tray, Discord Rich Presence, and a local MCP server.
 
 ### Screenshots
 
@@ -37,13 +37,13 @@
 - **Material You & Dynamic Themes**: Monochrome, Tonal Spot, Vibrant, Expressive, and Gradient Aurora palettes with album artwork color extraction and Matugen support.
 - **Offline Cache, Downloads & Listening Stats**: Automatic song caching, offline track downloads, on-device listening history & stats, Discord Rich Presence, and local MCP AI control.
 - **Echo Connect (LAN Continuity & Sync)**: Pair with Vibentra Android via a 6-digit code to hand off playback at the exact millisecond, remote-control either device, auto-login your Google account, and sync local playlists, Spotify playlists, and podcast progress every 5 minutes.
-- **Release Update Notifications**: Checks `EchoMusicApp/Desktop` release tags and opens [`desktop.vibentra.app/update`](https://desktop.vibentra.app/update) when a newer version is available.
+- **Release Update Notifications**: Checks `srivatsan2007/Vibentra_Desktop` release tags and opens [`desktop.vibentra.app/update`](https://desktop.vibentra.app/update) when a newer version is available.
 
 ---
 
 ## Echo Connect (LAN Continuity & Sync)
 
-**Echo Connect** pairs **Vibentra Desktop** with **[Vibentra (Android)](https://github.com/EchoMusicApp/Echo-Music)** over your local Wi-Fi network using mDNS (`_vibentra._tcp.`) and a local HTTP/1.1 JSON API — no external servers required.
+**Echo Connect** pairs **Vibentra Desktop** with **[Vibentra (Android)](https://github.com/srivatsan2007/Vibentra_Desktop)** over your local Wi-Fi network using mDNS (`_vibentra._tcp.`) and a local HTTP/1.1 JSON API — no external servers required.
 
 ### Highlights
 - **Bidirectional 6-Digit Pairing**: Pair from **Settings → Echo Connect** on either Desktop or Android using a 60-second auto-refreshing 6-digit verification code.
@@ -58,7 +58,7 @@
 
 ## Downloads
 
-Prebuilt installers and packages are published directly on [GitHub Releases](https://github.com/EchoMusicApp/Desktop/releases/latest) and on [desktop.vibentra.app](https://desktop.vibentra.app/):
+Prebuilt installers and packages are published directly on [GitHub Releases](https://github.com/srivatsan2007/Vibentra_Desktop/releases/latest) and on [desktop.vibentra.app](https://desktop.vibentra.app/):
 
 | Platform | Architecture | Formats |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Prebuilt installers and packages are published directly on [GitHub Releases](htt
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/EchoMusicApp/Desktop.git
+   git clone https://github.com/srivatsan2007/Vibentra_Desktop.git
    cd Desktop
    ```
 
@@ -139,7 +139,7 @@ Prebuilt installers and packages are published directly on [GitHub Releases](htt
 **Vibentra Desktop** is forked from and built upon **[Meiro](https://github.com/elianiva/meiro)** by **[Dicha Zelianivan Arkana (`elianiva`)](https://github.com/elianiva)**. Special thanks to `@elianiva` for creating Meiro and the native Go + `mygo` desktop foundation that made this project possible.
 
 - **Upstream Desktop Base**: [github.com/elianiva/meiro](https://github.com/elianiva/meiro)
-- **Vibentra Mobile App**: [github.com/EchoMusicApp/Echo-Music](https://github.com/EchoMusicApp/Echo-Music)
+- **Vibentra Mobile App**: [github.com/srivatsan2007/Vibentra_Desktop](https://github.com/srivatsan2007/Vibentra_Desktop)
 
 ---
 

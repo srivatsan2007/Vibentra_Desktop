@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library")
 go_library(
     name = "sentry",
     srcs = ["sentry.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/sentry",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/sentry",
     visibility = ["//:__subpackages__"],
     deps = [
         "//internal/applog",

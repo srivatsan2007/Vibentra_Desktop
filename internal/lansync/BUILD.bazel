@@ -10,7 +10,7 @@ go_library(
         "sockopt_unix.go",
         "sockopt_windows.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/lansync",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/lansync",
     visibility = ["//:__subpackages__"],
 )
 

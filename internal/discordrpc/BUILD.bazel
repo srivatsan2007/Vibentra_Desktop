@@ -8,7 +8,7 @@ go_library(
         "dial_windows.go",
         "rpc.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/discordrpc",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/discordrpc",
     visibility = ["//:__subpackages__"],
     deps = select({
         "@rules_go//go/platform:windows": [

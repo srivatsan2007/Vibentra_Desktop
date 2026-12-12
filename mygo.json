@@ -1,14 +1,14 @@
 {
   "name": "Vibentra",
   "identifier": "com.vibentra.app",
-  "version": "1.0.0",
-  "versionCode": 100,
+  "version": "1.0.1",
+  "versionCode": 101,
   "out": "build",
   "urlSchemes": ["vibentra"],
   "macos": {
     "infoPlist": {
-      "CFBundleVersion": "100",
-      "CFBundleShortVersionString": "1.0.0"
+      "CFBundleVersion": "101",
+      "CFBundleShortVersionString": "1.0.1"
     }
   },
   "updates": {

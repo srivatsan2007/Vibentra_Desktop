@@ -6,11 +6,12 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/lastfm"
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/lastfm"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
 )
 
 func (a *app) lastFMCard(c *ui.Context) {
@@ -40,6 +41,52 @@ func (a *app) lastFMCard(c *ui.Context) {
 		}
 		if s.connectErr != "" {
 			m3.Text(c, m3.BodyMedium, s.connectErr).TextColor(sc.Error).MaxLines(3)
+		}
+	})
+}
+
+func (a *app) lastFMApiCard(c *ui.Context) {
+	sc := m3.Of(c).Scheme
+	s := &a.scrobble
+	if a.lastFMKeyText == "" && a.settings.LastFMAPIKey != "" {
+		a.lastFMKeyText = a.settings.LastFMAPIKey
+	}
+	a.settingsCard(c, "Last.fm API credentials", m3.IconMusicNote, func() {
+		settingLabel(c, "Use your own API credentials", "Enter the API key and shared secret of your own Last.fm API account. Vibentra keeps the secret in the system credential store, encrypted.")
+		ui.Row(c).Gap(12).AlignItems(ui.Center).Wrap().Children(func() {
+			ui.Column(c).Gap(4).MinWidth(0).Grow(1).Children(func() {
+				key := ui.TextInputBase(c.Key("lastfm-api-key"), &a.lastFMKeyText).
+					Height(48).Shrink(0).Padding(12).Radius(m3.Medium).Background(sc.SurfaceContainerHigh).
+					TextColor(sc.OnSurface).FontSize(14).Label("API key").Placeholder("Last.fm API key")
+				_ = key
+			})
+			ui.Column(c).Gap(4).MinWidth(0).Grow(1).Children(func() {
+				ui.TextInputBase(c.Key("lastfm-api-secret"), &a.lastFMSecretText).
+					Height(48).Shrink(0).Padding(12).Radius(m3.Medium).Background(sc.SurfaceContainerHigh).
+					TextColor(sc.OnSurface).FontSize(14).Label("Shared secret").Placeholder("Last.fm shared secret")
+			})
+		})
+		ui.Row(c).Gap(10).AlignItems(ui.Center).Wrap().Children(func() {
+			if m3.Button(c, m3.ButtonSpec{Label: "Save", Kind: m3.Filled, Size: m3.Small40, Key: "lastfm-api-save",
+				Disabled: strings.TrimSpace(a.lastFMKeyText) == "" || strings.TrimSpace(a.lastFMSecretText) == ""}).Clicked() {
+				a.saveLastFMCreds(strings.TrimSpace(a.lastFMKeyText), strings.TrimSpace(a.lastFMSecretText))
+				a.lastFMSecretText = ""
+			}
+			if a.settings.LastFMAPIKey != "" && m3.Button(c, m3.ButtonSpec{Label: "Remove", Kind: m3.TextOnly, Size: m3.Small40, Key: "lastfm-api-remove"}).Clicked() {
+				a.clearLastFMCreds()
+				a.lastFMKeyText = ""
+			}
+		})
+		switch {
+		case s.client.Configured() && a.settings.LastFMAPIKey != "":
+			m3.Text(c, m3.BodySmall, "Using your API credentials.").TextColor(sc.Primary)
+		case s.client.Configured():
+			m3.Text(c, m3.BodySmall, "Using the API credentials of this build.").TextColor(sc.OnSurfaceVariant)
+		default:
+			m3.Text(c, m3.BodySmall, "No Last.fm API key is set, so scrobbling cannot connect.").TextColor(sc.OnSurfaceVariant)
+		}
+		if s.apiErr != "" {
+			m3.Text(c, m3.BodyMedium, s.apiErr).TextColor(sc.Error).MaxLines(3)
 		}
 	})
 }

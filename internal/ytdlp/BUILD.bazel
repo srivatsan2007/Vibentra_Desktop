@@ -3,7 +3,7 @@ load("@rules_go//go:def.bzl", "go_library")
 go_library(
     name = "ytdlp",
     srcs = ["ytdlp.go"],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/ytdlp",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/ytdlp",
     visibility = ["//:__subpackages__"],
     deps = [
         "//internal/fsutil",

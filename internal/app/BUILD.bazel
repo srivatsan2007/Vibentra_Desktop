@@ -64,7 +64,7 @@ go_library(
         "upnext.go",
         "zoom.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/app",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/app",
     visibility = ["//visibility:public"],
     deps = [
         "//internal/applog",

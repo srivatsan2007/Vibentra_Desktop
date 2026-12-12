@@ -21,7 +21,7 @@ go_library(
         "tracktabs.go",
         "upnext.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/youtube",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/youtube",
     visibility = ["//visibility:public"],
 )
 

@@ -9,7 +9,29 @@ import (
 const (
 	eqTransitionFrames = sampleRate / 20
 	eqBlockFrames      = 128
+	// eqCeiling is -1 dBFS. The soft limiter holds every sample below it,
+	// so the equalizer keeps a 0 dB preamp without clipping.
+	eqCeiling = 0.891251
+	// eqKnee starts the tanh bend at about -3 dBFS.
+	eqKnee = 0.7
 )
+
+// eqQ matches the Android equalizer's Q of 1.41 for every band.
+const eqQ = 1.41
+
+// softLimit keeps the signal under eqCeiling with a quiet knee, so loud
+// boosts bend instead of clipping.
+func softLimit(value float64) float64 {
+	magnitude := math.Abs(value)
+	if magnitude <= eqCeiling {
+		return value
+	}
+	limited := eqKnee + (eqCeiling-eqKnee)*math.Tanh((magnitude-eqKnee)/(eqCeiling-eqKnee))
+	if value < 0 {
+		return -limited
+	}
+	return limited
+}
 
 type biquad struct {
 	b0, b1, b2 float64
@@ -37,12 +59,9 @@ func (e *equalizer) Set(gains []float64) {
 		config.bands[i] = biquad{b0: 1}
 	}
 	if len(gains) == EQBandCount {
-		boost := 0.0
 		for i, gain := range gains {
 			config.bands[i] = peakingEQ(EQFrequencies[i], gain)
-			boost = max(boost, gain)
 		}
-		config.gain = math.Pow(10, -boost/20)
 	}
 	e.target.Store(config)
 }
@@ -53,7 +72,8 @@ func peakingEQ(frequency, gainDB float64) biquad {
 	}
 	a := math.Pow(10, gainDB/40)
 	w := 2 * math.Pi * frequency / sampleRate
-	alpha := math.Sin(w) / (2 * 1.4)
+	alpha := math.Sin(w) / (2 * eqQ)
+
 	cos := math.Cos(w)
 	a0 := 1 + alpha/a
 	return biquad{
@@ -182,7 +202,7 @@ func (r *eqReader) process(pcm []byte) {
 					state.z2[channel] = coeff.b2*value - coeff.a2*output
 					value = output
 				}
-				value *= r.gain
+				value = softLimit(value * r.gain)
 				scaled := int(math.Round(value * 32768))
 				scaled = min(max(scaled, math.MinInt16), math.MaxInt16)
 				pcm[offset], pcm[offset+1] = byte(scaled), byte(scaled>>8)

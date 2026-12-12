@@ -14,7 +14,7 @@ go_library(
         "slider.go",
         "theme.go",
     ],
-    importpath = "github.com/EchoMusicApp/Echo-Music/internal/m3",
+    importpath = "github.com/srivatsan2007/Vibentra_Desktop/internal/m3",
     visibility = ["//visibility:public"],
     deps = ["@com_github_egoist_mygo//ui"],
 )

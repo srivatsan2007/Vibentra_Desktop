@@ -5,10 +5,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/EchoMusicApp/Echo-Music/internal/m3"
+	"github.com/srivatsan2007/Vibentra_Desktop/internal/m3"
 )
 
-const releasesURL = "https://github.com/EchoMusicApp/Desktop/releases"
+const releasesURL = "https://github.com/srivatsan2007/Vibentra_Desktop/releases"
 
 type toolHelpState struct {
 	open bool
